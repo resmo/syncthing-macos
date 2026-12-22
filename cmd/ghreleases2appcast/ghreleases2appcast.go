@@ -5,6 +5,7 @@ import (
 	"os"
 	"bytes"
 	"context"
+	"crypto/ed25519"
 	"encoding/xml"
 	"flag"
 	"fmt"
@@ -33,7 +34,6 @@ func init() {
 	flag.StringVar(&githubOrg, "github-org", "syncthing", "Organisation name on github")
 	flag.StringVar(&githubRepo, "github-repo", "syncthing-macos", "Repository name on github")
 	flag.StringVar(&appcastURL, "appcast-url", "https://upgrades.syncthing.net/syncthing-macos/appcast.xml", "Sparkle appcast.xml URL")
-	flag.Parse()
 }
 
 func getGHOAuth2ClientFromEnv() *http.Client {
@@ -53,6 +53,9 @@ func getGHOAuth2ClientFromEnv() *http.Client {
 }
 
 func main() {
+	// Parsed here rather than in init() so `go test` can pass its own flags.
+	flag.Parse()
+
 	// Load github releases
 	log.Printf("loading github releases from %s/%s", githubOrg, githubRepo)
 
@@ -64,6 +67,7 @@ func main() {
 
 	// Collect Sparkle items
 	var items SparkleItems
+	var signingKey ed25519.PrivateKey // loaded on first use, see below
 
 	for _, release := range releases {
 		if *release.Prerelease && !withPrereleases {
@@ -78,6 +82,21 @@ func main() {
 		}
 
 		sparkleItemCheckCriticalUpdate(&item)
+
+		// Sparkle 2 releases must be signed; publishing an unsigned item
+		// would make every Sparkle 2 client reject the update.
+		if isSparkle2Release(item) {
+			if signingKey == nil {
+				signingKey, err = parseSigningKey(os.Getenv(signingKeyEnv))
+				if err != nil {
+					log.Fatal(err)
+				}
+			}
+			if err := signEnclosure(&item.Enclosure, signingKey); err != nil {
+				log.Fatal(err)
+			}
+			log.Println("signed", item.Enclosure.URL)
+		}
 
 		log.Println("added release at", item.Enclosure.URL)
 		items = append(items, item)
@@ -192,6 +211,9 @@ func sparkleItemCheckCriticalUpdate(item *SparkleItem) {
 	} else if item.Enclosure.SparkleShortVersionString == "v2.0.14-1" {
 		item.CriticalUpdate = &CriticalUpdate{}
 		item.MinimumSystemVersion = "12.0.0"
+	} else if isSparkle2Release(*item) {
+		// The Swift/SwiftUI app with Sparkle 2 needs macOS 13 (MenuBarExtra, SMAppService).
+		item.MinimumSystemVersion = "13.0.0"
 	} else {
 		// Default others to at least macOS 12 for now to prevent auto updates from older macOS
 		// Golang 1.25 needs macOS 12. See https://go.dev/doc/go1.25#darwin

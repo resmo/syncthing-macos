@@ -9,12 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: appcast
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Generate appcast.xml
         run: |
           cd cmd/ghreleases2appcast
           go run . -o ../../appcast.xml
+        env:
+          # EdDSA key that signs Sparkle 2 updates (output of `generate_keys -x`).
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
 
       - name: Push to object store
         uses: docker://docker.io/rclone/rclone:latest

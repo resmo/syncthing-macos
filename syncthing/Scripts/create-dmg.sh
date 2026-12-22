@@ -27,20 +27,27 @@ else
 	mkdir -p ${STAGING_DIR}
 	cp -a -p ${SYNCTHING_APP} ${STAGING_DIR}
 
-	if [[ ! -z "${SYNCTHING_APP_CODE_SIGN_IDENTITY+x}" ]]; then
+	if [[ -n "${SYNCTHING_APP_CODE_SIGN_IDENTITY:-}" ]]; then
 		echo "-- Codesign with ${SYNCTHING_APP_CODE_SIGN_IDENTITY}"
 		SELECTED_IDENTITY="${SYNCTHING_APP_CODE_SIGN_IDENTITY}"
 	elif [[ ! -z "${DEFAULT_IDENTITY}" ]]; then
-		echo "-- Using first valid identity (variable SYNCTHING_APP_CODE_SIGN_IDENTITY unset)"
+		echo "-- Using first valid identity (variable SYNCTHING_APP_CODE_SIGN_IDENTITY unset or empty)"
 		SELECTED_IDENTITY="${DEFAULT_IDENTITY}"
 	else
-		echo "-- Skip codesign (variable SYNCTHING_APP_CODE_SIGN_IDENTITY unset and no Developer ID identity found)"
+		echo "-- Skip codesign (variable SYNCTHING_APP_CODE_SIGN_IDENTITY unset or empty and no Developer ID identity found)"
 		SELECTED_IDENTITY=""
 	fi
 
 	if [[ ! -z "${SELECTED_IDENTITY}" ]]; then
-		codesign --verbose --force --deep -o runtime --sign "${SELECTED_IDENTITY}" "${STAGING_APP}/Contents/Frameworks/Sparkle.framework/Versions/A/Resources/AutoUpdate.app"
-		codesign --verbose --force -o runtime --sign "${SELECTED_IDENTITY}" "${STAGING_APP}/Contents/Frameworks/Sparkle.framework/Versions/A"
+		# Sparkle 2 ships helper tools inside its framework. Sign them inside-out
+		# (helpers first, framework last), as documented by Sparkle:
+		# https://sparkle-project.org/documentation/sandboxing/#code-signing
+		SPARKLE="${STAGING_APP}/Contents/Frameworks/Sparkle.framework/Versions/B"
+		codesign --verbose --force -o runtime --sign "${SELECTED_IDENTITY}" "${SPARKLE}/XPCServices/Installer.xpc"
+		codesign --verbose --force -o runtime --preserve-metadata=entitlements --sign "${SELECTED_IDENTITY}" "${SPARKLE}/XPCServices/Downloader.xpc"
+		codesign --verbose --force -o runtime --sign "${SELECTED_IDENTITY}" "${SPARKLE}/Autoupdate"
+		codesign --verbose --force -o runtime --sign "${SELECTED_IDENTITY}" "${SPARKLE}/Updater.app"
+		codesign --verbose --force -o runtime --sign "${SELECTED_IDENTITY}" "${STAGING_APP}/Contents/Frameworks/Sparkle.framework"
 		codesign --force --deep --options=runtime --sign "${SELECTED_IDENTITY}" "${STAGING_APP}"
 	fi
 

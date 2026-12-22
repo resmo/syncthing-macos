@@ -4,3 +4,16 @@ cmd/update-release/venv*
 
 # dont track any userdata folders
 xcuserdata/
+
+# xcodebuild -derivedDataPath $(PWD) output (see Makefile; `make clean` removes it)
+/Build/
+/Logs/
+/SDKExplicitPrecompiledModules/
+/SourcePackages/
+/TestResults/
+/*.noindex/
+/info.plist
+
+# Output of a local `go run .` or `go build` in cmd/ghreleases2appcast
+cmd/ghreleases2appcast/appcast.xml
+cmd/ghreleases2appcast/ghreleases2appcast

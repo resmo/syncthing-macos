@@ -1,40 +1,111 @@
-/* 
-   Localizable.strings
-   syncthing
+"About" = "About";
 
-   Base localization (English)
-*/
-
-/* Notification title */
-"Syncthing" = "Syncthing";
-
-/* Status tooltips */
-"Up to date" = "Up to date";
-"Synchronising" = "Synchronising";
-"Pause" = "Pause";
-"Not running" = "Not running";
-"Error" = "Error";
-
-/* Device menu items */
-"Resume All Devices" = "Resume All Devices";
-"Pause All Devices" = "Pause All Devices";
-
-/* Daemon status */
-"Syncthing Service (Running)" = "Syncthing Service (Running)";
-"Syncthing Service (Stopped)" = "Syncthing Service (Stopped)";
+/* API status */
+"API (Offline)" = "API (Offline)";
 
 /* API status */
 "API (Online)" = "API (Online)";
-"API (Offline)" = "API (Offline)";
+
+"API key" = "API key";
+
+/* Daemon priority */
+"Background" = "Background";
+
+"Background saves energy but can make large scans slower. Changes restart Syncthing automatically." = "Background saves energy but can make large scans slower. Changes restart Syncthing automatically.";
+
+"Check for updates" = "Check for updates";
+
+/* Status tooltip */
+"Error" = "Error";
+
+/* Menu title for folders */
+"Folders" = "Folders";
+
+/* Shown in the folders menu without folders */
+"None" = "None";
+
+/* Daemon priority */
+"Normal" = "Normal";
+
+/* Status tooltip */
+"Not running" = "Not running";
 
 /* Connection status */
 "Online" = "Online";
+
+/* Menu item: open the Syncthing web GUI */
+"Open" = "Open";
+
+"Open Syncthing Web Interface" = "Open Syncthing Web Interface";
+
+/* Status tooltip */
+"Pause" = "Pause";
+
+/* Device menu item */
+"Pause All Devices" = "Pause All Devices";
+
+"Preferences..." = "Preferences...";
+
+/* Daemon scheduling priority */
+"Priority" = "Priority";
+
+/* Link in the About panel */
+"Project page" = "Project page";
+
+"Proxy" = "Proxy";
+
+"Quit Syncthing" = "Quit Syncthing";
+
+"Rescan All" = "Rescan All";
+
+/* Menu item: restart the Syncthing service */
+"Restart" = "Restart";
+
+/* Device menu item */
+"Resume All Devices" = "Resume All Devices";
+
+/* Connection status */
 "Running (Offline)" = "Running (Offline)";
-"Unknown (Online)" = "Unknown (Online)";
+
+"Show in menu bar" = "Show in menu bar";
+
+/* Menu item: start the Syncthing service */
+"Start" = "Start";
+
+"Start at login" = "Start at login";
+
+/* Menu item: stop the Syncthing service */
+"Stop" = "Stop";
+
+"Supports socks5://, http:// and https://. Changes restart the Syncthing daemon automatically." = "Supports socks5://, http:// and https://. Changes restart the Syncthing daemon automatically.";
+
+/* Status tooltip */
+"Synchronising" = "Synchronising";
+
+/* Settings window title */
+"Syncthing Preferences" = "Syncthing Preferences";
+
+/* Daemon status */
+"Syncthing Service (Running)" = "Syncthing Service (Running)";
+
+/* Daemon status */
+"Syncthing Service (Stopped)" = "Syncthing Service (Stopped)";
+
+/* Button: test the connection to Syncthing */
+"Test" = "Test";
+
+/* Connection status */
 "Unavailable" = "Unavailable";
 
-/* Menu titles */
-"Folders" = "Folders";
+/* Connection status */
+"Unknown (Online)" = "Unknown (Online)";
 
-/* Tooltip template (version %@ and status %@) */
-"Syncthing %@\n%@" = "Syncthing %@\n%@";
+/* Status tooltip */
+"Up to date" = "Up to date";
+
+"URI" = "URI";
+
+"Use proxy for Syncthing" = "Use proxy for Syncthing";
+
+/* Daemon priority */
+"Utility" = "Utility";

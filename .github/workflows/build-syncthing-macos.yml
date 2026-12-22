@@ -4,7 +4,11 @@ on:
   pull_request:
     branches:
       - v2
+  # Only v2 is built for release; pushes to other branches would start runs
+  # in which every job is skipped.
   push:
+    branches:
+      - v2
 
 # A note on actions and third party code... The actions under actions/ (like
 # `uses: actions/checkout`) are maintained by GitHub, and we need to trust
@@ -16,21 +20,25 @@ on:
 jobs:
   build-debug:
     name: Build debug
-    if: github.event_name == 'pull_request' && github.ref != 'refs/heads/v2' # Debug not necessary on release branch (develop is intermediate branch)
+    # Pull requests only; pushes to v2 build the signed release instead.
+    if: github.event_name == 'pull_request'
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Build debug target
         run: make debug
 
+      - name: Run unit tests
+        run: make test
+
       - name: Prepare debug build for artifact
         run: make debug-dist 
 
       - name: Archive artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: syncthing-macos-debug
           path: Build/Products/Debug/dist
@@ -41,7 +49,7 @@ jobs:
     environment: signing
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: 'true'
@@ -64,8 +72,8 @@ jobs:
           security import "$CERTIFICATE_PATH" -k "$KEYCHAIN_PATH" -P "$DEVELOPER_ID_CERTIFICATE_PASSWORD" -T /usr/bin/codesign -T /usr/bin/productsign
           security set-key-partition-list -S apple-tool:,apple: -s -k actions "$KEYCHAIN_PATH"
 
-          # Set the codesign identity for following steps
-          echo "CODESIGN_IDENTITY=$CODESIGN_IDENTITY" >> $GITHUB_ENV
+          # Sign with this identity in create-dmg.sh (make release-dmg).
+          echo "SYNCTHING_APP_CODE_SIGN_IDENTITY=$CODESIGN_IDENTITY" >> $GITHUB_ENV
         env:
           DEVELOPER_ID_CERTIFICATE_BASE64: ${{ secrets.DEVELOPER_ID_CERTIFICATE_BASE64 }}
           DEVELOPER_ID_CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
@@ -76,7 +84,7 @@ jobs:
           make release-dmg
 
       - name: Archive artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: syncthing-macos-v2-dmg-release
           path: Build/Products/Release/*.dmg
@@ -90,7 +98,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: syncthing-macos-v2-dmg-release
 
@@ -121,7 +129,7 @@ jobs:
           APPSTORECONNECT_API_KEY_ISSUER: ${{ secrets.APPSTORECONNECT_API_KEY_ISSUER }}
 
       - name: Upload notarized DMG
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: syncthing-macos-v2-dmg-notarized
           path: Syncthing-*.dmg
@@ -138,7 +146,7 @@ jobs:
       published: ${{ steps.publish.outputs.published }}
     steps:
       - name: Download notarized DMG
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: syncthing-macos-v2-dmg-notarized
 

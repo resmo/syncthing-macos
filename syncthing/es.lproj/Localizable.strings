@@ -1,33 +1,39 @@
-/* Notification title */
-"Syncthing" = "Syncthing";
-
-/* Status tooltips */
-"Up to date" = "Actualizado";
-"Synchronising" = "Sincronizando";
-"Pause" = "Pausado";
-"Not running" = "No está ejecutándose";
+"About" = "Acerca de";
+"API (Offline)" = "API (Sin conexión)";
+"API (Online)" = "API (En línea)";
+"API key" = "Clave API";
+"Background" = "Segundo plano";
+"Background saves energy but can make large scans slower. Changes restart Syncthing automatically." = "Segundo plano ahorra energía, pero puede ralentizar los análisis grandes. Los cambios reinician Syncthing automáticamente.";
+"Check for updates" = "Buscar actualizaciones";
 "Error" = "Error";
-
-/* Device menu items */
-"Resume All Devices" = "Reanudar Todos los Dispositivos";
+"Folders" = "Carpetas";
+"None" = "Nada";
+"Normal" = "Normal";
+"Not running" = "No está ejecutándose";
+"Online" = "En línea";
+"Open" = "Abrir";
+"Open Syncthing Web Interface" = "Abrir interfaz web de Syncthing";
+"Pause" = "Pausado";
 "Pause All Devices" = "Pausar Todos los Dispositivos";
-
-/* Daemon status */
+"Preferences..." = "Preferencias...";
+"Priority" = "Prioridad";
+"Project page" = "Página del proyecto";
+"Quit Syncthing" = "Salir de Syncthing";
+"Rescan All" = "Volver a escanear todo";
+"Restart" = "Reiniciar";
+"Resume All Devices" = "Reanudar Todos los Dispositivos";
+"Running (Offline)" = "Ejecutándose (Sin conexión)";
+"Show in menu bar" = "Mostrar en la barra de menú";
+"Start" = "Iniciar";
+"Start at login" = "Arrancar al iniciar sesión";
+"Stop" = "Detener";
+"Synchronising" = "Sincronizando";
+"Syncthing Preferences" = "Preferencias de Syncthing";
 "Syncthing Service (Running)" = "Servicio Syncthing (Ejecutándose)";
 "Syncthing Service (Stopped)" = "Servicio Syncthing (Detenido)";
-
-/* API status */
-"API (Online)" = "API (En línea)";
-"API (Offline)" = "API (Sin conexión)";
-
-/* Connection status */
-"Online" = "En línea";
-"Running (Offline)" = "Ejecutándose (Sin conexión)";
-"Unknown (Online)" = "Desconocido (En línea)";
+"Test" = "Prueba";
 "Unavailable" = "No disponible";
-
-/* Menu titles */
-"Folders" = "Carpetas";
-
-/* Tooltip template (version %@ and status %@) */
-"Syncthing %@\n%@" = "Syncthing %@\n%@";
+"Unknown (Online)" = "Desconocido (En línea)";
+"Up to date" = "Actualizado";
+"URI" = "URI";
+"Utility" = "Utilidad";

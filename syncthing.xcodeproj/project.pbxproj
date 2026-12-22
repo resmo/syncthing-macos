@@ -22,23 +22,24 @@
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
-		0BE9B88A1F050E93002883E2 /* STStatusMonitor.m in Sources */ = {isa = PBXBuildFile; fileRef = 0BE9B8891F050E93002883E2 /* STStatusMonitor.m */; };
-		298A5C45210DA6C40034B89F /* LocalhostTLSDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 298A5C43210DA6C40034B89F /* LocalhostTLSDelegate.m */; };
 		29AF1BA3210F11BF004212DE /* DaemonProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29AFA4CD210F10FA00071E5E /* DaemonProcess.swift */; };
 		BFE1242F2F5DAB9D003A3C1C /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = BFE1242E2F5DAB9D003A3C1C /* Sparkle */; };
-		C4460A801D0DD2D500200C21 /* STPreferencesWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = C4460A7D1D0DD2D500200C21 /* STPreferencesWindowController.m */; };
-		C4460A831D0DD38F00200C21 /* STPreferencesWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = D4A1B57A1E2A3F4900C8E2AA /* STPreferencesWindow.xib */; };
-		C469AFEB25D7E76900904DD7 /* STLoginItem.m in Sources */ = {isa = PBXBuildFile; fileRef = C469AFEA25D7E76900904DD7 /* STLoginItem.m */; };
-		C4946B011D5877F2008447A2 /* STAboutWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = D4A1B5791E2A3F4900C8E2A9 /* STAboutWindow.xib */; };
-		C4946B031D587878008447A2 /* STAboutWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = C4946B021D587878008447A2 /* STAboutWindowController.m */; };
-		C4A415651D0D579D00DC6018 /* STApplication.m in Sources */ = {isa = PBXBuildFile; fileRef = C4A415641D0D579D00DC6018 /* STApplication.m */; };
-		C4A415681D0D579D00DC6018 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = C4A415671D0D579D00DC6018 /* main.m */; };
 		C4A4156A1D0D579D00DC6018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C4A415691D0D579D00DC6018 /* Assets.xcassets */; };
-		C4A4156D1D0D579D00DC6018 /* STApplication.xib in Resources */ = {isa = PBXBuildFile; fileRef = C4A4156B1D0D579D00DC6018 /* STApplication.xib */; };
-		C4F0E82E1DA1B9CF00435310 /* STPreferencesWindowGeneralViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = C4F0E82C1DA1B9CF00435310 /* STPreferencesWindowGeneralViewController.m */; };
-		C4F0E82F1DA1B9CF00435310 /* STPreferencesWindowGeneralView.xib in Resources */ = {isa = PBXBuildFile; fileRef = D4A1B57C1E2A3F4900C8E2AC /* STPreferencesWindowGeneralView.xib */; };
-		C4FFB0661D0D7F870015D14A /* XGSyncthing.m in Sources */ = {isa = PBXBuildFile; fileRef = C4FFB0641D0D7E4C0015D14A /* XGSyncthing.m */; };
-		D4A1B5701E2A3F4900C8E2A1 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4A1B5721E2A3F4900C8E2A2 /* Localizable.strings */; };
+		5A1F00000000000000000102 /* SyncthingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000101 /* SyncthingApp.swift */; };
+		5A1F00000000000000000202 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000201 /* AppModel.swift */; };
+		5A1F00000000000000000302 /* DefaultsKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000301 /* DefaultsKey.swift */; };
+		5A1F00000000000000000402 /* StatusMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000401 /* StatusMenu.swift */; };
+		5A1F00000000000000000502 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000501 /* SettingsView.swift */; };
+		5A1F00000000000000000602 /* SyncthingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000601 /* SyncthingClient.swift */; };
+		5A1F00000000000000000702 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000701 /* SyncStatus.swift */; };
+		5A1F00000000000000000802 /* DaemonEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000801 /* DaemonEnvironment.swift */; };
+		5A1F00000000000000009902 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000009901 /* Localizable.strings */; };
+		5A1F0000000000000000A102 /* SyncStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A101 /* SyncStatusTests.swift */; };
+		5A1F0000000000000000A202 /* DaemonLaunchOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A201 /* DaemonLaunchOptionsTests.swift */; };
+		5A1F0000000000000000A302 /* SyncthingClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A301 /* SyncthingClientTests.swift */; };
+		5A1F0000000000000000B102 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000701 /* SyncStatus.swift */; };
+		5A1F0000000000000000B202 /* DaemonEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000801 /* DaemonEnvironment.swift */; };
+		5A1F0000000000000000B302 /* SyncthingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000601 /* SyncthingClient.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,84 +52,34 @@
 		};
 /* End PBXContainerItemProxy section */
 
-/* Begin PBXCopyFilesBuildPhase section */
-		C462613D1D57944400B16BC6 /* Copy Files */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-			);
-			name = "Copy Files";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
 /* Begin PBXFileReference section */
-		0BE9B8881F050E93002883E2 /* STStatusMonitor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = STStatusMonitor.h; sourceTree = "<group>"; };
-		0BE9B8891F050E93002883E2 /* STStatusMonitor.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = STStatusMonitor.m; sourceTree = "<group>"; };
-		298A5C43210DA6C40034B89F /* LocalhostTLSDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LocalhostTLSDelegate.m; sourceTree = "<group>"; };
-		298A5C44210DA6C40034B89F /* LocalhostTLSDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LocalhostTLSDelegate.h; sourceTree = "<group>"; };
 		29AFA4CD210F10FA00071E5E /* DaemonProcess.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DaemonProcess.swift; sourceTree = "<group>"; };
-		9A38F85F2E80F1B600100A57 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/STApplication.strings; sourceTree = "<group>"; };
-		8959B0669CA7DB5C9D22EA9D /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/STApplication.strings; sourceTree = "<group>"; };
-		566D72E69428DE21AA4D907E /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/STApplication.strings; sourceTree = "<group>"; };
-		34839ED1A280614D4472FE5E /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/STApplication.strings"; sourceTree = "<group>"; };
-		D0E131B985D9084240AC6617 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/STApplication.strings; sourceTree = "<group>"; };
-		9A38F8602E80F1B600100A57 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/STAboutWindow.strings; sourceTree = "<group>"; };
-		C121B456BDC12DEE23ED783B /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/STAboutWindow.strings; sourceTree = "<group>"; };
-		484E4492A80068FFD05351A5 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/STAboutWindow.strings; sourceTree = "<group>"; };
-		222E464742C90D9C4D54A25C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/STAboutWindow.strings"; sourceTree = "<group>"; };
-		AC6356CBAAF21CC3AF0BA331 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/STAboutWindow.strings; sourceTree = "<group>"; };
-		9A38F8612E80F1B600100A57 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/STPreferencesWindow.strings; sourceTree = "<group>"; };
-		18A688A341052A0AFA8C107A /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/STPreferencesWindow.strings; sourceTree = "<group>"; };
-		6726A3B35FA50C29C1FC7B26 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/STPreferencesWindow.strings; sourceTree = "<group>"; };
-		B3DF5EF5474E0C3672D28512 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/STPreferencesWindow.strings"; sourceTree = "<group>"; };
-		DE22B6109D38A3C7AE439502 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/STPreferencesWindow.strings; sourceTree = "<group>"; };
-		9A38F8622E80F1B600100A57 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/STPreferencesWindowGeneralView.strings; sourceTree = "<group>"; };
-		35022307EF81AB20385111C9 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/STPreferencesWindowGeneralView.strings; sourceTree = "<group>"; };
-		8FD055C051772B5E49788B86 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/STPreferencesWindowGeneralView.strings; sourceTree = "<group>"; };
-		818C55D788EB01179871BE9F /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/STPreferencesWindowGeneralView.strings"; sourceTree = "<group>"; };
-		EB260E8150D670342C01CF6A /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/STPreferencesWindowGeneralView.strings; sourceTree = "<group>"; };
-		9A38F8632E80F1B700100A57 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
-		FD942C810FA28789FEB84C09 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
-		F98D8D2A27E5F6CE6D5506F5 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
-		E03E45866E424D094653E57A /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		F43CF352018D31167E399951 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/Localizable.strings; sourceTree = "<group>"; };
-		E61B6566426D4A64B3E27FD1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/STApplication.strings; sourceTree = "<group>"; };
-		6BF5309C44C44B33816DBD62 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/STAboutWindow.strings; sourceTree = "<group>"; };
-		15C8D2E3EEAF4502842A8594 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/STPreferencesWindow.strings; sourceTree = "<group>"; };
-		65BA17B6FFE8436FB229DCBE /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/STPreferencesWindowGeneralView.strings; sourceTree = "<group>"; };
-		6CE6654979C54545BA0EA08C /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		C44262761D0DEF9F005340C2 /* LICENSE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
-		C4460A7C1D0DD2D500200C21 /* STPreferencesWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = STPreferencesWindowController.h; path = Controllers/STPreferencesWindowController.h; sourceTree = "<group>"; };
-		C4460A7D1D0DD2D500200C21 /* STPreferencesWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = STPreferencesWindowController.m; path = Controllers/STPreferencesWindowController.m; sourceTree = "<group>"; };
 		C4576BD51D11E3210031BCFD /* create-dmg.sh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.script.sh; name = "create-dmg.sh"; path = "syncthing/Scripts/create-dmg.sh"; sourceTree = "<group>"; };
-		C4576BE51D11E79F0031BCFD /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
-		C4576BE71D11E7C00031BCFD /* libobjc.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libobjc.tbd; path = usr/lib/libobjc.tbd; sourceTree = SDKROOT; };
-		C4576BE91D11E7E10031BCFD /* CoreFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreFoundation.framework; path = System/Library/Frameworks/CoreFoundation.framework; sourceTree = SDKROOT; };
-		C469AFE325D7CFE400904DD7 /* syncthing-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "syncthing-Bridging-Header.h"; sourceTree = "<group>"; };
-		C469AFE925D7E76900904DD7 /* STLoginItem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = STLoginItem.h; sourceTree = "<group>"; };
-		C469AFEA25D7E76900904DD7 /* STLoginItem.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = STLoginItem.m; sourceTree = "<group>"; };
-		C4946B001D5877F2008447A2 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/STAboutWindow.xib; sourceTree = "<group>"; };
-		C4946B021D587878008447A2 /* STAboutWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = STAboutWindowController.m; path = Controllers/STAboutWindowController.m; sourceTree = "<group>"; };
-		C4946B041D587907008447A2 /* STAboutWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = STAboutWindowController.h; path = Controllers/STAboutWindowController.h; sourceTree = "<group>"; };
 		C4A415601D0D579D00DC6018 /* Syncthing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Syncthing.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C4A415631D0D579D00DC6018 /* STApplication.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = STApplication.h; sourceTree = "<group>"; };
-		C4A415641D0D579D00DC6018 /* STApplication.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = STApplication.m; sourceTree = "<group>"; };
-		C4A415671D0D579D00DC6018 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		C4A415691D0D579D00DC6018 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		C4A4156C1D0D579D00DC6018 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/STApplication.xib; sourceTree = "<group>"; };
 		C4A4156E1D0D579D00DC6018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C4D6DD581D0D93D80024D20A /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		C4D896121D0DF90900D42F73 /* syncthing-resource.sh */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.script.sh; name = "syncthing-resource.sh"; path = "syncthing/Scripts/syncthing-resource.sh"; sourceTree = "<group>"; };
-		C4F0E82B1DA1B9CF00435310 /* STPreferencesWindowGeneralViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = STPreferencesWindowGeneralViewController.h; sourceTree = "<group>"; };
-		C4F0E82C1DA1B9CF00435310 /* STPreferencesWindowGeneralViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = STPreferencesWindowGeneralViewController.m; sourceTree = "<group>"; };
-		C4FFB0631D0D7E440015D14A /* XGSyncthing.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = XGSyncthing.h; path = syncthing/XGSyncthing.h; sourceTree = SOURCE_ROOT; };
-		C4FFB0641D0D7E4C0015D14A /* XGSyncthing.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = XGSyncthing.m; path = syncthing/XGSyncthing.m; sourceTree = SOURCE_ROOT; };
 
-		D4A1B57B1E2A3F4900C8E2AB /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/STPreferencesWindow.xib; sourceTree = "<group>"; };
-		D4A1B57D1E2A3F4900C8E2AD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/STPreferencesWindowGeneralView.xib; sourceTree = "<group>"; };
+		5A1F00000000000000000101 /* SyncthingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncthingApp.swift; sourceTree = "<group>"; };
+		5A1F00000000000000000201 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		5A1F00000000000000000301 /* DefaultsKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultsKey.swift; sourceTree = "<group>"; };
+		5A1F00000000000000000401 /* StatusMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenu.swift; sourceTree = "<group>"; };
+		5A1F00000000000000000501 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5A1F00000000000000000601 /* SyncthingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncthingClient.swift; sourceTree = "<group>"; };
+		5A1F00000000000000000701 /* SyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatus.swift; sourceTree = "<group>"; };
+		5A1F00000000000000000801 /* DaemonEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonEnvironment.swift; sourceTree = "<group>"; };
+		5A1F00000000000000009801 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "en.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009802 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009803 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009804 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = "tr.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009805 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009806 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = "bn.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F0000000000000000A101 /* SyncStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatusTests.swift; sourceTree = "<group>"; };
+		5A1F0000000000000000A201 /* DaemonLaunchOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonLaunchOptionsTests.swift; sourceTree = "<group>"; };
+		5A1F0000000000000000A301 /* SyncthingClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncthingClientTests.swift; sourceTree = "<group>"; };
+		5A1F0000000000000000C001 /* syncthingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = syncthingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -137,6 +88,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				BFE1242F2F5DAB9D003A3C1C /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A1F0000000000000000C005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -152,53 +110,13 @@
 			name = Docs;
 			sourceTree = "<group>";
 		};
-		C46261361D578DA800B16BC6 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				C4576BE91D11E7E10031BCFD /* CoreFoundation.framework */,
-				C4576BE51D11E79F0031BCFD /* Foundation.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		C465000A1DA114FE00C250BC /* STPreferencesWindow */ = {
-			isa = PBXGroup;
-			children = (
-				C4460A7C1D0DD2D500200C21 /* STPreferencesWindowController.h */,
-				C4460A7D1D0DD2D500200C21 /* STPreferencesWindowController.m */,
-				C4F0E82B1DA1B9CF00435310 /* STPreferencesWindowGeneralViewController.h */,
-				C4F0E82C1DA1B9CF00435310 /* STPreferencesWindowGeneralViewController.m */,
-			);
-			name = STPreferencesWindow;
-			sourceTree = "<group>";
-		};
-		C465001D1DA18F4300C250BC /* Misc */ = {
-			isa = PBXGroup;
-			children = (
-				C469AFE925D7E76900904DD7 /* STLoginItem.h */,
-				C469AFEA25D7E76900904DD7 /* STLoginItem.m */,
-				C469AFE325D7CFE400904DD7 /* syncthing-Bridging-Header.h */,
-				29AFA4CD210F10FA00071E5E /* DaemonProcess.swift */,
-				298A5C44210DA6C40034B89F /* LocalhostTLSDelegate.h */,
-				298A5C43210DA6C40034B89F /* LocalhostTLSDelegate.m */,
-				C4FFB0631D0D7E440015D14A /* XGSyncthing.h */,
-				C4FFB0641D0D7E4C0015D14A /* XGSyncthing.m */,
-				C4A415631D0D579D00DC6018 /* STApplication.h */,
-				C4A415641D0D579D00DC6018 /* STApplication.m */,
-				0BE9B8881F050E93002883E2 /* STStatusMonitor.h */,
-				0BE9B8891F050E93002883E2 /* STStatusMonitor.m */,
-			);
-			name = Misc;
-			sourceTree = "<group>";
-		};
 		C4A415571D0D579D00DC6018 = {
 			isa = PBXGroup;
 			children = (
-				C46261361D578DA800B16BC6 /* Frameworks */,
-				C4576BE71D11E7C00031BCFD /* libobjc.tbd */,
 				C4D896141D0DF90E00D42F73 /* Scripts */,
 				C4460A881D0DE58B00200C21 /* Docs */,
 				C4A415621D0D579D00DC6018 /* Sources */,
+				5A1F0000000000000000C002 /* syncthingTests */,
 				C4A415611D0D579D00DC6018 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -207,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				C4A415601D0D579D00DC6018 /* Syncthing.app */,
+				5A1F0000000000000000C001 /* syncthingTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -214,45 +133,21 @@
 		C4A415621D0D579D00DC6018 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				C465001D1DA18F4300C250BC /* Misc */,
-				C4D6DD601D0DB18A0024D20A /* UI */,
-				C4D6DD5F1D0DAF530024D20A /* Controllers */,
+				5A1F00000000000000000101 /* SyncthingApp.swift */,
+				5A1F00000000000000000201 /* AppModel.swift */,
+				5A1F00000000000000000301 /* DefaultsKey.swift */,
+				5A1F00000000000000000401 /* StatusMenu.swift */,
+				5A1F00000000000000000501 /* SettingsView.swift */,
+				5A1F00000000000000000601 /* SyncthingClient.swift */,
+				5A1F00000000000000000701 /* SyncStatus.swift */,
+				5A1F00000000000000000801 /* DaemonEnvironment.swift */,
+				29AFA4CD210F10FA00071E5E /* DaemonProcess.swift */,
+				5A1F00000000000000009901 /* Localizable.strings */,
 				C4A415691D0D579D00DC6018 /* Assets.xcassets */,
 				C4A4156E1D0D579D00DC6018 /* Info.plist */,
-				C4A415661D0D579D00DC6018 /* Supporting Files */,
 			);
 			name = Sources;
 			path = syncthing;
-			sourceTree = "<group>";
-		};
-		C4A415661D0D579D00DC6018 /* Supporting Files */ = {
-			isa = PBXGroup;
-			children = (
-				C4A415671D0D579D00DC6018 /* main.m */,
-			);
-			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		C4D6DD5F1D0DAF530024D20A /* Controllers */ = {
-			isa = PBXGroup;
-			children = (
-				C465000A1DA114FE00C250BC /* STPreferencesWindow */,
-				C4946B021D587878008447A2 /* STAboutWindowController.m */,
-				C4946B041D587907008447A2 /* STAboutWindowController.h */,
-			);
-			name = Controllers;
-			sourceTree = "<group>";
-		};
-		C4D6DD601D0DB18A0024D20A /* UI */ = {
-			isa = PBXGroup;
-			children = (
-				C4A4156B1D0D579D00DC6018 /* STApplication.xib */,
-				D4A1B5791E2A3F4900C8E2A9 /* STAboutWindow.xib */,
-				D4A1B57A1E2A3F4900C8E2AA /* STPreferencesWindow.xib */,
-				D4A1B57C1E2A3F4900C8E2AC /* STPreferencesWindowGeneralView.xib */,
-				D4A1B5721E2A3F4900C8E2A2 /* Localizable.strings */,
-			);
-			name = UI;
 			sourceTree = "<group>";
 		};
 		C4D896141D0DF90E00D42F73 /* Scripts */ = {
@@ -262,6 +157,16 @@
 				C4D896121D0DF90900D42F73 /* syncthing-resource.sh */,
 			);
 			name = Scripts;
+			sourceTree = "<group>";
+		};
+		5A1F0000000000000000C002 /* syncthingTests */ = {
+			isa = PBXGroup;
+			children = (
+				5A1F0000000000000000A101 /* SyncStatusTests.swift */,
+				5A1F0000000000000000A201 /* DaemonLaunchOptionsTests.swift */,
+				5A1F0000000000000000A301 /* SyncthingClientTests.swift */,
+			);
+			path = syncthingTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -274,7 +179,6 @@
 				C4A4155C1D0D579D00DC6018 /* Sources */,
 				C4A4155D1D0D579D00DC6018 /* Frameworks */,
 				C4A4155E1D0D579D00DC6018 /* Resources */,
-				C462613D1D57944400B16BC6 /* Copy Files */,
 				C4946AFF1D5876AF008447A2 /* ShellScript */,
 			);
 			buildRules = (
@@ -285,6 +189,22 @@
 			productName = syncthing;
 			productReference = C4A415601D0D579D00DC6018 /* Syncthing.app */;
 			productType = "com.apple.product-type.application";
+		};
+		5A1F0000000000000000C003 /* syncthingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A1F0000000000000000C006 /* Build configuration list for PBXNativeTarget "syncthingTests" */;
+			buildPhases = (
+				5A1F0000000000000000C004 /* Sources */,
+				5A1F0000000000000000C005 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = syncthingTests;
+			productName = syncthingTests;
+			productReference = 5A1F0000000000000000C001 /* syncthingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -313,7 +233,6 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
-				Base,
 				es,
 				de,
 				tr,
@@ -329,6 +248,7 @@
 			projectRoot = "";
 			targets = (
 				C4A4155F1D0D579D00DC6018 /* syncthing */,
+				5A1F0000000000000000C003 /* syncthingTests */,
 				0B9C6B051F144DF1009C68CA /* syncthing-dmg */,
 			);
 		};
@@ -340,11 +260,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C4A4156A1D0D579D00DC6018 /* Assets.xcassets in Resources */,
-				C4A4156D1D0D579D00DC6018 /* STApplication.xib in Resources */,
-				C4460A831D0DD38F00200C21 /* STPreferencesWindow.xib in Resources */,
-				C4946B011D5877F2008447A2 /* STAboutWindow.xib in Resources */,
-				C4F0E82F1DA1B9CF00435310 /* STPreferencesWindowGeneralView.xib in Resources */,
-				D4A1B5701E2A3F4900C8E2A1 /* Localizable.strings in Resources */,
+				5A1F00000000000000009902 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -385,16 +301,28 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5A1F00000000000000000102 /* SyncthingApp.swift in Sources */,
+				5A1F00000000000000000202 /* AppModel.swift in Sources */,
+				5A1F00000000000000000302 /* DefaultsKey.swift in Sources */,
+				5A1F00000000000000000402 /* StatusMenu.swift in Sources */,
+				5A1F00000000000000000502 /* SettingsView.swift in Sources */,
+				5A1F00000000000000000602 /* SyncthingClient.swift in Sources */,
+				5A1F00000000000000000702 /* SyncStatus.swift in Sources */,
+				5A1F00000000000000000802 /* DaemonEnvironment.swift in Sources */,
 				29AF1BA3210F11BF004212DE /* DaemonProcess.swift in Sources */,
-				C4FFB0661D0D7F870015D14A /* XGSyncthing.m in Sources */,
-				298A5C45210DA6C40034B89F /* LocalhostTLSDelegate.m in Sources */,
-				C4A415681D0D579D00DC6018 /* main.m in Sources */,
-				C4946B031D587878008447A2 /* STAboutWindowController.m in Sources */,
-				C469AFEB25D7E76900904DD7 /* STLoginItem.m in Sources */,
-				0BE9B88A1F050E93002883E2 /* STStatusMonitor.m in Sources */,
-				C4460A801D0DD2D500200C21 /* STPreferencesWindowController.m in Sources */,
-				C4F0E82E1DA1B9CF00435310 /* STPreferencesWindowGeneralViewController.m in Sources */,
-				C4A415651D0D579D00DC6018 /* STApplication.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A1F0000000000000000C004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A1F0000000000000000A102 /* SyncStatusTests.swift in Sources */,
+				5A1F0000000000000000A202 /* DaemonLaunchOptionsTests.swift in Sources */,
+				5A1F0000000000000000A302 /* SyncthingClientTests.swift in Sources */,
+				5A1F0000000000000000B102 /* SyncStatus.swift in Sources */,
+				5A1F0000000000000000B202 /* DaemonEnvironment.swift in Sources */,
+				5A1F0000000000000000B302 /* SyncthingClient.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -409,73 +337,20 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		C4A4156B1D0D579D00DC6018 /* STApplication.xib */ = {
+/* End PBXVariantGroup section */
+
+/* Begin PBXVariantGroup section */
+		5A1F00000000000000009901 /* Localizable.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
-				C4A4156C1D0D579D00DC6018 /* Base */,
-				E61B6566426D4A64B3E27FD1 /* en */,
-				9A38F85F2E80F1B600100A57 /* es */,
-				8959B0669CA7DB5C9D22EA9D /* de */,
-				566D72E69428DE21AA4D907E /* tr */,
-				34839ED1A280614D4472FE5E /* zh-Hans */,
-				D0E131B985D9084240AC6617 /* bn */,
-			);
-			name = STApplication.xib;
-			sourceTree = "<group>";
-		};
-		D4A1B5721E2A3F4900C8E2A2 /* Localizable.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				6CE6654979C54545BA0EA08C /* en */,
-				9A38F8632E80F1B700100A57 /* es */,
-				FD942C810FA28789FEB84C09 /* de */,
-				F98D8D2A27E5F6CE6D5506F5 /* tr */,
-				E03E45866E424D094653E57A /* zh-Hans */,
-				F43CF352018D31167E399951 /* bn */,
+				5A1F00000000000000009801 /* en */,
+				5A1F00000000000000009802 /* de */,
+				5A1F00000000000000009803 /* es */,
+				5A1F00000000000000009804 /* tr */,
+				5A1F00000000000000009805 /* zh-Hans */,
+				5A1F00000000000000009806 /* bn */,
 			);
 			name = Localizable.strings;
-			sourceTree = "<group>";
-		};
-		D4A1B5791E2A3F4900C8E2A9 /* STAboutWindow.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				C4946B001D5877F2008447A2 /* Base */,
-				6BF5309C44C44B33816DBD62 /* en */,
-				9A38F8602E80F1B600100A57 /* es */,
-				C121B456BDC12DEE23ED783B /* de */,
-				484E4492A80068FFD05351A5 /* tr */,
-				222E464742C90D9C4D54A25C /* zh-Hans */,
-				AC6356CBAAF21CC3AF0BA331 /* bn */,
-			);
-			name = STAboutWindow.xib;
-			sourceTree = "<group>";
-		};
-		D4A1B57A1E2A3F4900C8E2AA /* STPreferencesWindow.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				D4A1B57B1E2A3F4900C8E2AB /* Base */,
-				15C8D2E3EEAF4502842A8594 /* en */,
-				9A38F8612E80F1B600100A57 /* es */,
-				18A688A341052A0AFA8C107A /* de */,
-				6726A3B35FA50C29C1FC7B26 /* tr */,
-				B3DF5EF5474E0C3672D28512 /* zh-Hans */,
-				DE22B6109D38A3C7AE439502 /* bn */,
-			);
-			name = STPreferencesWindow.xib;
-			sourceTree = "<group>";
-		};
-		D4A1B57C1E2A3F4900C8E2AC /* STPreferencesWindowGeneralView.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				D4A1B57D1E2A3F4900C8E2AD /* Base */,
-				65BA17B6FFE8436FB229DCBE /* en */,
-				9A38F8622E80F1B600100A57 /* es */,
-				35022307EF81AB20385111C9 /* de */,
-				8FD055C051772B5E49788B86 /* tr */,
-				818C55D788EB01179871BE9F /* zh-Hans */,
-				EB260E8150D670342C01CF6A /* bn */,
-			);
-			name = STPreferencesWindowGeneralView.xib;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -546,8 +421,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/syncthing/Test";
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
@@ -600,8 +474,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/syncthing/Test";
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				ONLY_ACTIVE_ARCH = NO;
 				SDKROOT = macosx;
@@ -620,25 +493,20 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = "";
 				DEVELOPMENT_TEAM = "";
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)",
-				);
 				INFOPLIST_FILE = syncthing/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.xor-gate.syncthing-macosx";
 				PRODUCT_NAME = Syncthing;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SEPARATE_STRIP = NO;
-				SWIFT_OBJC_BRIDGING_HEADER = "syncthing/syncthing-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
-				VALID_ARCHS = "x86_64 arm64";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -653,24 +521,44 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = "";
 				DEVELOPMENT_TEAM = "";
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)",
-				);
 				INFOPLIST_FILE = syncthing/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.github.xor-gate.syncthing-macosx";
 				PRODUCT_NAME = Syncthing;
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SEPARATE_STRIP = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "syncthing/syncthing-Bridging-Header.h";
-				SWIFT_VERSION = 5.0;
-				VALID_ARCHS = "x86_64 arm64";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5A1F0000000000000000C007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.github.xor-gate.syncthing-macosx.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5A1F0000000000000000C008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.github.xor-gate.syncthing-macosx.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -704,6 +592,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		5A1F0000000000000000C006 /* Build configuration list for PBXNativeTarget "syncthingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A1F0000000000000000C007 /* Debug */,
+				5A1F0000000000000000C008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -711,8 +608,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
 			requirement = {
-				kind = exactVersion;
-				version = 1.27.3;
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

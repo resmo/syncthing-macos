@@ -4,7 +4,7 @@
 [![Downloads](https://img.shields.io/github/downloads/syncthing/syncthing-macos/total.svg)](https://github.com/syncthing/syncthing-macos/releases) [![Latest release](https://img.shields.io/github/release/syncthing/syncthing-macos.svg)](https://github.com/syncthing/syncthing-macos/releases/latest) [![license](https://img.shields.io/github/license/mashape/apistatus.svg?maxAge=2592000)](LICENSE)
 
 > [!NOTE]  
-> Syncthing v2 is the supported version since 23 february 2026. It needs at least macOS 12. Syncthing v1 is deprecated and will not get any updates or bugfixes. For version compatibility see [README.md#macos-version-support](https://github.com/syncthing/syncthing-macos/blob/v2/README.md#macos-version-support).
+> Syncthing v2 is the supported version since 23 february 2026. It needs at least macOS 13 (macOS 12 up to release v2.2.0-1). Syncthing v1 is deprecated and will not get any updates or bugfixes. For version compatibility see [README.md#macos-version-support](https://github.com/syncthing/syncthing-macos/blob/v2/README.md#macos-version-support).
 
 # Introduction
 
@@ -27,19 +27,19 @@ Features include:
 # Installation
 
 **NOTICE**: This is the official Syncthing macOS application bundle. Please make sure you have no other [syncthing instances](https://docs.syncthing.net/users/autostart.html#macos)
-            or [wrappers running](https://docs.syncthing.net/users/contrib.html#mac-os) or else this application will not work!
+            or [wrappers running](https://docs.syncthing.net/users/contrib.html#macos-ios) or else this application will not work!
 
-Currently, macOS 12 or higher is necessary to run the latest version. For older version support, see the [FAQ](#faq-frequently-asked-questions). **syncthing-macos** is packaged as a disk image as an application bundled with the [syncthing](https://github.com/syncthing/syncthing/releases) binary.
+Currently, macOS 13 or higher is necessary to run the latest version. For older version support, see the [FAQ](#faq-frequently-asked-questions). **syncthing-macos** is packaged as a disk image as an application bundled with the [syncthing](https://github.com/syncthing/syncthing/releases) binary.
 
-To install [just download the DMG](https://github.com/syncthing/syncthing-macos/releases/latest), mount it and drag and drop the application to install. The only necessary configuration is to set the API key and URL when provisioning a remote syncthing instance, the local instance is auto-configured. The `syncthing-macos` application bundle disables the auto-updater of `syncthing` as it has its own update mechanism using [Sparkle](https://sparkle-project.org/).
+To install [just download the DMG](https://github.com/syncthing/syncthing-macos/releases/latest), mount it and drag and drop the application to install. No configuration is needed: the app reads the address and API key of its bundled Syncthing instance automatically. The `syncthing-macos` application bundle disables the auto-updater of `syncthing` as it has its own update mechanism using [Sparkle](https://sparkle-project.org/).
 
 The latest version is available at [GitHub Releases](https://github.com/syncthing/syncthing-macos/releases/latest), or it can also be installed using [homebrew](https://github.com/Homebrew/homebrew-cask) [`brew install --cask syncthing-app`](https://formulae.brew.sh/cask/syncthing-app)
 
 # Why
 
 All cross-platform approaches are not able to use all the native facilities Apple macOS provides. Including auto-updates,
- vector icon set (retina-ready) and creating an application bundle. GUIs are designed with XCode and everything
- is coded in a mix of Objective-C and Swift which is "the native approach".
+ vector icon set (retina-ready) and creating an application bundle. The app is written in Swift with SwiftUI,
+ which is "the native approach".
 
 # Goal
 
@@ -48,7 +48,7 @@ The goal of this project is to keep the native macOS Syncthing tray lean but usa
 
 # Known bugs
 
-See the [issue tracker (bug tag filtered)]([https://github.com/syncthing/syncthing-macos/issues](https://github.com/syncthing/syncthing-macos/issues?q=is%3Aissue+is%3Aopen+label%3Abug)) for the current status.
+See the [issue tracker (bug tag filtered)](https://github.com/syncthing/syncthing-macos/issues?q=is%3Aissue+is%3Aopen+label%3Abug) for the current status.
 
 # Contributions
 
@@ -62,6 +62,7 @@ See the [issue tracker (bug tag filtered)]([https://github.com/syncthing/syncthi
 
 ## macOS version support
 
+* From release v2.2.0-2 macOS 13 is required (the app moved to Swift, SwiftUI and Sparkle 2)
 * From release v2.0.14 macOS 12 is required (see issue [#275](https://github.com/syncthing/syncthing-macos/issues/275))
 * From release v1.27.7 macOS 11 or probably higher is required (see issue [#218](https://github.com/syncthing/syncthing-macos/issues/218))
 * Last v1.27.6-1 release is compatible with macOS 10.13 (see issue [#217](https://github.com/syncthing/syncthing-macos/issues/217))
@@ -126,7 +127,7 @@ See also [#185](https://github.com/syncthing/syncthing-macos/issues/185) and the
 
 ## Uninstallation
 
-On Mac OS X you drop the application from the Application folder to your Trash.
+On macOS you drop the application from the Application folder to your Trash.
 But there are some user specific files are kept elsewhere, which are located under
 `$HOME/Library/Application Support/Syncthing`. The files in this folder are the configuration,
 encryption/profile files and the database cache. For more information see
@@ -152,15 +153,14 @@ Before compiling git submodules needs to be present:
 git submodule update --init
 ```
 
-- Xcode, for the Objective-C/Swift compiler
+- Xcode 16 or newer (Swift 6, SwiftUI)
 - Python 3, for the update-release.py script
   - Needs [semver](https://pypi.org/project/semver/) from pip
-- Cocoapods for updating Objective-C/Swift 3th party dependencies
 - Golang, only needed for Sparkle GitHub Releases to Appcast XML tool
 
 # Using XCode
 
-The new `syncthing.xcworkspace` must be used when coding in XCode.
+Open `syncthing.xcworkspace` (not the `.xcodeproj`) when coding in Xcode.
 
 # Compiling from Terminal
 
@@ -171,6 +171,15 @@ make debug
 ```
 
 It will automaticly download syncthing universal binary and add it to the Application Bundle.
+
+Run the unit tests (Swift Testing, plus the Go tests of the appcast tool) with:
+
+```
+make test
+```
+
+The tests do not start the app or a Syncthing daemon: the `syncthingTests` target compiles the
+app's pure logic files (`SyncStatus.swift`, `DaemonEnvironment.swift`, `SyncthingClient.swift`) directly.
 
 For release builds signing the application build and creating an distributable DMG:
 
@@ -188,19 +197,21 @@ SYNCTHING_APP_CODE_SIGN_IDENTITY="Mac Developer: foo@bar.com (XB59MXU8EC)" make 
 
 ## Settings
 
-The Syncthing settings use the NSDefaults facility. From the commandline all settings can be shown with:
+The settings are stored in `UserDefaults`; `syncthing/DefaultsKey.swift` lists and explains every key.
+The `SU*` keys belong to the Sparkle updater. From the commandline all settings can be shown with:
 
 ```
-jerry@Jerrys-iMac ~ % defaults read com.github.xor-gate.syncthing-macosx
+% defaults read com.github.xor-gate.syncthing-macosx
 {
     ApiKey = rR7YrEDLKhNETJZKgySmnYPZvebY9qgk;
-    Executable = "/Applications/Syncthing.app/Contents/Resources/syncthing/syncthing";
+    DaemonQualityOfService = background;
+    ProxyURL = "";
     SUEnableAutomaticChecks = 1;
     SUHasLaunchedBefore = 1;
-    SULastCheckTime = "2021-01-08 12:05:53 +0000";
-    SUSendProfileInfo = 0;
-    StartAtLogin = 1;
+    SULastCheckTime = "2026-12-22 12:05:53 +0000";
+    ShowInMenuBar = 1;
     URI = "http://127.0.0.1:8384";
+    UseProxy = 0;
 }
 ```
 
@@ -221,9 +232,35 @@ To restore it back to the bundle path just use delete of the property. It will a
 defaults delete com.github.xor-gate.syncthing-macosx Executable
 ```
 
+## Source code overview
+
+All app code lives in `syncthing/`:
+
+| File | Purpose |
+|------|---------|
+| `SyncthingApp.swift` | App entry point: menu bar icon, app delegate, Sparkle updater |
+| `StatusMenu.swift` | The menu shown from the menu bar icon, About panel |
+| `SettingsView.swift` | The preferences window |
+| `AppModel.swift` | App state and actions; watches Syncthing via its REST API |
+| `SyncthingClient.swift` | Client for Syncthing's REST API and `config.xml` |
+| `DaemonProcess.swift` | Starts, stops and restarts the bundled `syncthing` binary |
+| `DaemonEnvironment.swift` | Daemon command line, environment (proxy) and priority |
+| `SyncStatus.swift` | Status rules for the menu bar icon and the "Status" menu |
+| `DefaultsKey.swift` | Names of the settings stored in `UserDefaults` |
+| `<language>.lproj/Localizable.strings` | Translations; `en.lproj` is the source for all languages |
+
 ## Dependency management
 
-With [Homebrew](https://brew.sh/) package manager. And native XCode Swift packages (for Sparkle framework). 
+Native Xcode Swift packages: [Sparkle 2](https://sparkle-project.org) for updates.
+
+Keeping dependencies current:
+
+| Dependency | Watched by |
+|------------|------------|
+| Bundled Syncthing binary | `update-upstream-release.yml` opens a bump pull request |
+| Sparkle | `check-sparkle-release.yml` opens an issue (Dependabot cannot read Swift packages declared in an Xcode project) |
+| GitHub Actions, Go modules of `cmd/ghreleases2appcast` | Dependabot (`.github/dependabot.yml`) |
+| create-dmg (git submodule) | by hand; Dependabot would follow its latest commit instead of its releases |
 
 ## Versioning scheme
 
@@ -247,7 +284,7 @@ of the Syncthing Service (daemon).
 
 ## Apple Application Notarize
 
-After the dmg is created it must be send to Apple to be notarized. It can be checked with `spctl`
+The CI notarizes and staples the DMG (job `notarize` in `build-syncthing-macos.yml`). It can be checked with `spctl`
 if the app is correctly verified by Apple for distribution:
 
 ```
@@ -270,46 +307,71 @@ See also the Apple Developer documentation at <https://developer.apple.com/docum
 
 ## Release management
 
-Run `make update-release` from the toplevel Makefile to bundle latest Syncthing from GitHub.
+Releases are made from the `v2` branch and are mostly automated by GitHub Actions:
 
-To update the bundled syncthing the `make release-update` must be run from the main folder which does
-basicly these steps automatically:
-* Update `syncthing/Scripts/syncthing-resource.sh`, `SYNCTHING_VERSION`
-* Update `syncthing/Info.plist`
-  * `CFBundleShortVersionString`: User readable string (e.g `1.27.10-1`)
-  * `CFBundleVersion`: Incrementing version counter (e.g `102701001` for `1.27.10-1`)
+1. [`update-upstream-release.yml`](.github/workflows/update-upstream-release.yml) checks daily for a new
+   stable upstream Syncthing release. If there is one, it runs `cmd/update-release/update-release.py` and
+   opens a "Bump bundled Syncthing" pull request against `v2`. The script updates
+   * `SYNCTHING_VERSION` in `syncthing/Scripts/syncthing-resource.sh`
+   * `syncthing/Info.plist` (generated from `syncthing/Info.plist.tmpl`):
+     * `CFBundleShortVersionString`: user readable version (e.g. `2.2.0-1`)
+     * `CFBundleVersion`: incrementing version counter (e.g. `200200001` for `2.2.0-1`)
+2. Merging to `v2` runs [`build-syncthing-macos.yml`](.github/workflows/build-syncthing-macos.yml): it builds
+   and signs the DMG, notarizes it, and creates the GitHub release `v<version>` with the upstream release
+   notes, unless a release with that tag already exists.
+3. A new release triggers [`generate-appcast.yml`](.github/workflows/generate-appcast.yml), which turns the
+   GitHub releases into the Sparkle `appcast.xml` with [cmd/ghreleases2appcast](cmd/ghreleases2appcast),
+   signs the updates and uploads it, so users get the update.
 
-* When the git branch develop or release pushed to github the Github actions CI server automatically builds debug and release
-* Manually download the release `.dmg` from [github.com actions](https://github.com/syncthing/syncthing-macos/actions/workflows/build-syncthing-macos.yml) which is correctly signed and notarized
-* Manually [create a new Github release](https://github.com/syncthing/syncthing-macos/releases/new) with tag `v<major>.<minor>.<patch>-<bundle index>`
-* Run deployment of Sparkle updater [appcast.xml](https://github.com/syncthing/syncthing-macos/actions/workflows/generate-appcast.yml). Which turns [GitHub Releases JSON into a Sparkle appcast.xml file](https://github.com/syncthing/syncthing-macos/tree/develop/cmd/ghreleases2appcast). (See also [Sparkle documentation](https://sparkle-project.org/documentation/)) to push to users.
+The same bump can be made locally with `make update-release`. A release that changes only the app
+(same Syncthing version) needs the `-<bundle index>` raised by hand in `syncthing/Info.plist`, in both
+`CFBundleShortVersionString` and `CFBundleVersion` (e.g. `2.2.0-2` / `200200002`); otherwise step 2 finds
+the release already published and ships nothing.
+
+### Sparkle update signing key
+
+Sparkle 2 only installs updates signed with the EdDSA key whose public half is `SUPublicEDKey` in
+`syncthing/Info.plist` (and `Info.plist.tmpl`). The appcast generator signs the DMGs with the private
+key from the `SPARKLE_ED_PRIVATE_KEY` secret of the `appcast` GitHub environment.
+
+To create the key pair once (or to replace a lost one), use the tools from a
+[Sparkle release](https://github.com/sparkle-project/Sparkle/releases):
+
+```
+./bin/generate_keys              # creates the key in your login keychain, prints the public key
+./bin/generate_keys -x sparkle-private.key   # exports the private key for the GitHub secret
+```
+
+Put the public key into both Info.plist files, store the content of `sparkle-private.key` as the
+`SPARKLE_ED_PRIVATE_KEY` secret and delete the file. Keep the key in the keychain safe: without it no
+further update can reach existing installations.
+
+## Translations
+
+Translations are done on [Hosted Weblate](https://hosted.weblate.org/engage/syncthing/), which opens
+pull requests that update `syncthing/<language>.lproj/Localizable.strings`. Please translate there
+rather than editing these files by hand.
+
+`syncthing/en.lproj/Localizable.strings` is the source Weblate translates from. A new text in the Swift
+code (`Text("…")`, `Button("…")`, `String(localized: "…")`) must also be added there, with its English
+text as both key and value; otherwise it never reaches the translators.
 
 ## Support for additional languages
 
-### 1. Add Language in Xcode
+### 1. Add the language
 
-1. Open `syncthing.xcworkspace`
-2. Select project root -> **Project -> Info -> Localizations**
-3. Click **+** and select target language
-4. Select all files when prompted
+Add the language on Weblate (or create `syncthing/<language>.lproj/Localizable.strings`), and add the
+file to the `Localizable.strings` group in Xcode (select the file, then **Localize…** in the File inspector).
 
-### 2. Translate
+### 2. Update Info.plist
 
-Edit files in `syncthing/[language_code].lproj/`:
-
-```
-/* Keep key, translate value */
-"Up to date" = "Actualizado";
-```
-
-### 3. Update Info.plist
-
-Add language code to `CFBundleLocalizations`:
+Add the language code to `CFBundleLocalizations` in both `syncthing/Info.plist` and
+`syncthing/Info.plist.tmpl` (the release script regenerates `Info.plist` from the template):
 ```xml
 <string>es</string>  <!-- New language -->
 ```
 
-### 4. Test
+### 3. Test
 
 ```bash
 make debug
