@@ -109,7 +109,7 @@ private struct StatusLabel: View {
     private let title: Text
     private let availability: Availability
 
-    /// For titles written in code; they are looked up in the string catalog.
+    /// For titles written in code; they are looked up in Localizable.strings.
     init(_ title: LocalizedStringKey, _ availability: Availability) {
         self.title = Text(title)
         self.availability = availability

@@ -153,7 +153,7 @@ Before compiling git submodules needs to be present:
 git submodule update --init
 ```
 
-- Xcode 16 or newer (Swift 6, SwiftUI, String Catalogs)
+- Xcode 16 or newer (Swift 6, SwiftUI)
 - Python 3, for the update-release.py script
   - Needs [semver](https://pypi.org/project/semver/) from pip
 - Golang, only needed for Sparkle GitHub Releases to Appcast XML tool
@@ -247,7 +247,7 @@ All app code lives in `syncthing/`:
 | `DaemonEnvironment.swift` | Daemon command line, environment (proxy) and priority |
 | `SyncStatus.swift` | Status rules for the menu bar icon and the "Status" menu |
 | `DefaultsKey.swift` | Names of the settings stored in `UserDefaults` |
-| `Localizable.xcstrings` | All translations (String Catalog) |
+| `<language>.lproj/Localizable.strings` | Translations; `en.lproj` is the source for all languages |
 
 ## Dependency management
 
@@ -346,20 +346,24 @@ Put the public key into both Info.plist files, store the content of `sparkle-pri
 `SPARKLE_ED_PRIVATE_KEY` secret and delete the file. Keep the key in the keychain safe: without it no
 further update can reach existing installations.
 
+## Translations
+
+Translations are done on [Hosted Weblate](https://hosted.weblate.org/engage/syncthing/), which opens
+pull requests that update `syncthing/<language>.lproj/Localizable.strings`. Please translate there
+rather than editing these files by hand.
+
+`syncthing/en.lproj/Localizable.strings` is the source Weblate translates from. A new text in the Swift
+code (`Text("…")`, `Button("…")`, `String(localized: "…")`) must also be added there, with its English
+text as both key and value; otherwise it never reaches the translators.
+
 ## Support for additional languages
 
-### 1. Add Language in Xcode
+### 1. Add the language
 
-1. Open `syncthing.xcworkspace`
-2. Open `syncthing/Localizable.xcstrings`
-3. Click **+** at the bottom of the language list and select the target language
+Add the language on Weblate (or create `syncthing/<language>.lproj/Localizable.strings`), and add the
+file to the `Localizable.strings` group in Xcode (select the file, then **Localize…** in the File inspector).
 
-### 2. Translate
-
-Translate each entry in the String Catalog editor. New texts used in the Swift code appear there
-automatically after a build.
-
-### 3. Update Info.plist
+### 2. Update Info.plist
 
 Add the language code to `CFBundleLocalizations` in both `syncthing/Info.plist` and
 `syncthing/Info.plist.tmpl` (the release script regenerates `Info.plist` from the template):
@@ -367,7 +371,7 @@ Add the language code to `CFBundleLocalizations` in both `syncthing/Info.plist` 
 <string>es</string>  <!-- New language -->
 ```
 
-### 4. Test
+### 3. Test
 
 ```bash
 make debug

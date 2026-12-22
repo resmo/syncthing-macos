@@ -33,7 +33,7 @@
 		5A1F00000000000000000602 /* SyncthingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000601 /* SyncthingClient.swift */; };
 		5A1F00000000000000000702 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000701 /* SyncStatus.swift */; };
 		5A1F00000000000000000802 /* DaemonEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000801 /* DaemonEnvironment.swift */; };
-		5A1F00000000000000009902 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000009901 /* Localizable.xcstrings */; };
+		5A1F00000000000000009902 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000009901 /* Localizable.strings */; };
 		5A1F0000000000000000A102 /* SyncStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A101 /* SyncStatusTests.swift */; };
 		5A1F0000000000000000A202 /* DaemonLaunchOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A201 /* DaemonLaunchOptionsTests.swift */; };
 		5A1F0000000000000000A302 /* SyncthingClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A301 /* SyncthingClientTests.swift */; };
@@ -70,7 +70,12 @@
 		5A1F00000000000000000601 /* SyncthingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncthingClient.swift; sourceTree = "<group>"; };
 		5A1F00000000000000000701 /* SyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatus.swift; sourceTree = "<group>"; };
 		5A1F00000000000000000801 /* DaemonEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonEnvironment.swift; sourceTree = "<group>"; };
-		5A1F00000000000000009901 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		5A1F00000000000000009801 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "en.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009802 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = "de.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009803 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = "es.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009804 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = "tr.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009805 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		5A1F00000000000000009806 /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = "bn.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		5A1F0000000000000000A101 /* SyncStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatusTests.swift; sourceTree = "<group>"; };
 		5A1F0000000000000000A201 /* DaemonLaunchOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonLaunchOptionsTests.swift; sourceTree = "<group>"; };
 		5A1F0000000000000000A301 /* SyncthingClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncthingClientTests.swift; sourceTree = "<group>"; };
@@ -137,7 +142,7 @@
 				5A1F00000000000000000701 /* SyncStatus.swift */,
 				5A1F00000000000000000801 /* DaemonEnvironment.swift */,
 				29AFA4CD210F10FA00071E5E /* DaemonProcess.swift */,
-				5A1F00000000000000009901 /* Localizable.xcstrings */,
+				5A1F00000000000000009901 /* Localizable.strings */,
 				C4A415691D0D579D00DC6018 /* Assets.xcassets */,
 				C4A4156E1D0D579D00DC6018 /* Info.plist */,
 			);
@@ -255,7 +260,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C4A4156A1D0D579D00DC6018 /* Assets.xcassets in Resources */,
-				5A1F00000000000000009902 /* Localizable.xcstrings in Resources */,
+				5A1F00000000000000009902 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -332,6 +337,22 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
+/* End PBXVariantGroup section */
+
+/* Begin PBXVariantGroup section */
+		5A1F00000000000000009901 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5A1F00000000000000009801 /* en */,
+				5A1F00000000000000009802 /* de */,
+				5A1F00000000000000009803 /* es */,
+				5A1F00000000000000009804 /* tr */,
+				5A1F00000000000000009805 /* zh-Hans */,
+				5A1F00000000000000009806 /* bn */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
