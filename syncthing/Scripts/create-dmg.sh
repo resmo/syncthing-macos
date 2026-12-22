@@ -27,14 +27,14 @@ else
 	mkdir -p ${STAGING_DIR}
 	cp -a -p ${SYNCTHING_APP} ${STAGING_DIR}
 
-	if [[ ! -z "${SYNCTHING_APP_CODE_SIGN_IDENTITY+x}" ]]; then
+	if [[ -n "${SYNCTHING_APP_CODE_SIGN_IDENTITY:-}" ]]; then
 		echo "-- Codesign with ${SYNCTHING_APP_CODE_SIGN_IDENTITY}"
 		SELECTED_IDENTITY="${SYNCTHING_APP_CODE_SIGN_IDENTITY}"
 	elif [[ ! -z "${DEFAULT_IDENTITY}" ]]; then
-		echo "-- Using first valid identity (variable SYNCTHING_APP_CODE_SIGN_IDENTITY unset)"
+		echo "-- Using first valid identity (variable SYNCTHING_APP_CODE_SIGN_IDENTITY unset or empty)"
 		SELECTED_IDENTITY="${DEFAULT_IDENTITY}"
 	else
-		echo "-- Skip codesign (variable SYNCTHING_APP_CODE_SIGN_IDENTITY unset and no Developer ID identity found)"
+		echo "-- Skip codesign (variable SYNCTHING_APP_CODE_SIGN_IDENTITY unset or empty and no Developer ID identity found)"
 		SELECTED_IDENTITY=""
 	fi
 
