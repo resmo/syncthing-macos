@@ -7,184 +7,132 @@
 //
 
 import Foundation
+import os
 
-let RestartInterval = 10.0 // seconds
-let MaxKeepLogLines = 200
+private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "syncthing-macos", category: "Daemon")
 
-@objc public protocol DaemonProcessDelegate: AnyObject {
-    func process(_: DaemonProcess, isRunning: Bool)
-}
+/// Runs the `syncthing` binary as a child process and keeps it running.
+///
+/// When Syncthing exits on its own, it is started again: right away after a
+/// clean exit or a restart request (exit code 3), and after `restartDelay`
+/// for errors, so a broken setup does not restart in a tight loop.
+/// `terminate()` stops it until `launch()` is called again.
+///
+/// Environment, proxy and priority are read from `UserDefaults` at every
+/// launch, so `restart()` applies changed settings.
+///
+/// - Note: `@unchecked Sendable` is safe here because all mutable state is
+///   only touched on the private serial `queue`. `Process` reports its
+///   termination on an arbitrary thread, and the queue puts that in order.
+final class DaemonProcess: @unchecked Sendable {
+    /// Wait before restarting after a crash.
+    private static let restartDelay: TimeInterval = 10
 
-@objc public class DaemonProcess: NSObject {
-    private var path: String
-    private var arguments: [String]
-    private weak var delegate: DaemonProcessDelegate?
+    private let executable: URL
+    private let extraArguments: String?
+    private let onRunningChanged: @MainActor (Bool) -> Void
+    private let queue = DispatchQueue(label: "DaemonProcess")
+
+    // Only accessed on `queue`.
     private var process: Process?
-    private var log = [String]()
-    private var queue = DispatchQueue(label: "DaemonProcess")
     private var shouldTerminate = false
 
-    @objc init(path: String, arguments: String, delegate: DaemonProcessDelegate) {
-        self.path = path
-        self.delegate = delegate
-        if !arguments.isEmpty {
-            self.arguments = arguments.components(separatedBy: " ")
-        } else {
-            self.arguments = []
-        }
+    /// - Parameters:
+    ///   - executable: The `syncthing` binary.
+    ///   - extraArguments: Additional command line arguments, separated by spaces.
+    ///   - onRunningChanged: Called on the main actor whenever the process
+    ///     starts or exits.
+    init(executable: URL, extraArguments: String?, onRunningChanged: @escaping @MainActor (Bool) -> Void) {
+        self.executable = executable
+        self.extraArguments = extraArguments
+        self.onRunningChanged = onRunningChanged
     }
 
-    private func launchEnvironment() -> [String: String] {
-        var environment = ProcessInfo.processInfo.environment
-        environment["STNOUPGRADE"] = "true"
-
-        let defaults = UserDefaults.standard
-        if defaults.object(forKey: "UseProxy") != nil {
-            let proxyURL = defaults.string(forKey: "ProxyURL")?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            if defaults.bool(forKey: "UseProxy") && !proxyURL.isEmpty {
-                environment["all_proxy"] = proxyURL
-                environment["ALL_PROXY"] = proxyURL
-
-                let bypassHosts = "127.0.0.1,localhost"
-                if let existing = environment["no_proxy"], !existing.isEmpty {
-                    if !existing.contains("127.0.0.1") || !existing.contains("localhost") {
-                        environment["no_proxy"] = "\(existing),\(bypassHosts)"
-                    }
-                } else {
-                    environment["no_proxy"] = bypassHosts
-                }
-
-                if let existing = environment["NO_PROXY"], !existing.isEmpty {
-                    if !existing.contains("127.0.0.1") || !existing.contains("localhost") {
-                        environment["NO_PROXY"] = "\(existing),\(bypassHosts)"
-                    }
-                } else {
-                    environment["NO_PROXY"] = bypassHosts
-                }
-            } else {
-                environment.removeValue(forKey: "all_proxy")
-                environment.removeValue(forKey: "ALL_PROXY")
-                environment.removeValue(forKey: "no_proxy")
-                environment.removeValue(forKey: "NO_PROXY")
+    /// Starts the daemon unless it is already running.
+    func launch() {
+        queue.async { [self] in
+            shouldTerminate = false
+            if process == nil {
+                start()
             }
         }
-
-        return environment
     }
 
-    private func launchQualityOfService() -> QualityOfService {
-        let value = UserDefaults.standard.string(forKey: "DaemonQualityOfService") ?? "background"
-
-        switch value {
-        case "default":
-            return .default
-        case "utility":
-            return .utility
-        default:
-            return .background
+    /// Stops the daemon and keeps it stopped.
+    ///
+    /// Synchronous, so the signal is sent before the app quits; safe to call
+    /// from the main thread because `queue` never waits for the main thread.
+    func terminate() {
+        queue.sync { [self] in
+            shouldTerminate = true
+            process?.terminate()
         }
     }
 
-    @objc func launch() {
-        queue.async {
-            self.launchSync()
+    /// Restarts the daemon, for example to apply changed settings.
+    func restart() {
+        queue.async { [self] in
+            // Syncthing exits cleanly on SIGINT; `didExit` then starts it again.
+            process?.interrupt()
         }
     }
 
-    @objc func terminate() {
-        queue.async {
-            self.shouldTerminate = true
-            self.process?.terminate()
-        }
-    }
+    // MARK: - On `queue`
 
-    @objc func restart() {
-        queue.async {
-            // Syncthing should exit cleanly when sent the interrupt signal. It will then be restarted.
-            self.process?.interrupt()
-        }
-    }
-
-    private func launchSync() {
-        NSLog("Launching Syncthing daemon: \(path)")
-        shouldTerminate = false
-
-        let p = Process()
-        p.environment = launchEnvironment()
-        p.arguments = ["--no-browser", "--no-restart", "--logfile=default"]
-        p.arguments?.append(contentsOf: self.arguments)
-        p.launchPath = path
-        p.standardInput = Pipe() // isolate daemon from our stdin
-        p.standardOutput = pipeIntoLineBuffer()
-        p.standardError = pipeIntoLineBuffer()
-        p.terminationHandler = { p in self.queue.async { self.didTerminate(p) } }
-        p.qualityOfService = launchQualityOfService()
-        p.launch()
-
-        DispatchQueue.main.async {
-            self.delegate?.process(self, isRunning: true)
+    private func start() {
+        let defaults = UserDefaults.standard
+        let process = Process()
+        process.executableURL = executable
+        process.arguments = DaemonLaunchOptions.arguments(extra: extraArguments)
+        process.environment = DaemonLaunchOptions.environment(
+            base: ProcessInfo.processInfo.environment,
+            useProxy: defaults.object(forKey: DefaultsKey.useProxy) as? Bool,
+            proxyURL: defaults.string(forKey: DefaultsKey.proxyURL)
+        )
+        process.qualityOfService = DaemonPriority(storedValue: defaults.string(forKey: DefaultsKey.daemonPriority)).qualityOfService
+        // Keep the daemon away from our stdin. stdout and stderr are inherited,
+        // so its output shows up wherever the app's output goes.
+        process.standardInput = Pipe()
+        process.terminationHandler = { [self] exited in
+            let status = exited.terminationStatus
+            queue.async { self.didExit(status: status) }
         }
 
-        process = p
-    }
-
-    private func didTerminate(_ p: Process) {
-        NSLog("Syncthing daemon terminated (exit code %d)", p.terminationStatus)
-        process = nil
-
-        DispatchQueue.main.async {
-            self.delegate?.process(self, isRunning: false)
-        }
-
-        if shouldTerminate {
+        logger.info("Launching Syncthing daemon: \(self.executable.path, privacy: .public)")
+        do {
+            try process.run()
+        } catch {
+            logger.error("Could not launch Syncthing daemon: \(error.localizedDescription, privacy: .public)")
             return
         }
-        var delay = 0.0
-        switch p.terminationStatus {
-        case 0:
-            // Successfull exit, such as when told to stop. We ignore
-            // that fact and restart anyway, with no delay. TODO(jb):
-            // Consider instead offering a "restart daemon" command in
-            // the menu?
-            break
-        case 3:
-            // Restarting. No delay necessary.
-            break
-        default:
-            // Anything else is an error condition of some kind. Delay
-            // the startup to not get caught in a tight loop.
-            delay = RestartInterval
-            NSLog("Delaying daemon startup by %.1f s", delay)
+        self.process = process
+        report(running: true)
+    }
+
+    private func didExit(status: Int32) {
+        logger.info("Syncthing daemon exited with status \(status)")
+        process = nil
+        report(running: false)
+
+        guard !shouldTerminate else { return }
+
+        // 0: clean exit (for example after `restart()`), 3: Syncthing asks to
+        // be restarted. Anything else is an error: wait before trying again.
+        let delay = (status == 0 || status == 3) ? 0 : Self.restartDelay
+        if delay > 0 {
+            logger.info("Restarting Syncthing daemon in \(delay) s")
         }
-        queue.asyncAfter(deadline: DispatchTime.now() + delay) {
-            self.launchSync()
+        queue.asyncAfter(deadline: .now() + delay) { [self] in
+            // The user may have stopped or started it in the meantime.
+            if process == nil && !shouldTerminate {
+                start()
+            }
         }
     }
 
-    private func pipeIntoLineBuffer() -> Pipe {
-        let p = Pipe()
-        p.fileHandleForReading.readabilityHandler = { handle in
-            let data = handle.availableData
-            if data.count == 0 {
-                // No data available means EOF; we must unregister ourselves
-                // in order to not immediately be called again.
-                handle.readabilityHandler = nil
-                return
-            }
-
-            guard let str = String(data: data, encoding: .utf8) else {
-                // Non-UTF-8 data from Syncthing should never happen.
-                return
-            }
-
-            print(str, terminator: "")
-            self.queue.async {
-                self.log.append(contentsOf: str.components(separatedBy: "\n"))
-                if self.log.count > MaxKeepLogLines {
-                    self.log.removeFirst(self.log.count - MaxKeepLogLines)
-                }
-            }
+    private func report(running: Bool) {
+        DispatchQueue.main.async { [onRunningChanged] in
+            onRunningChanged(running)
         }
-        return p
     }
 }
