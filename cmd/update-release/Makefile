@@ -13,7 +13,7 @@ clean:
 	rm -rf $(VENV_PATH)
 
 $(VENV_PATH):
-	python3 -m venv create $(VENV_PATH)
+	python3 -m venv $(VENV_PATH)
 	$(PYTHON_EXEC) -m pip install --upgrade pip
 	$(PYTHON_EXEC) -m pip install semver
 

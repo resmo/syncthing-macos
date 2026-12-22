@@ -7,8 +7,6 @@ test:
 debug-dist:
 	mkdir -p Build/Products/Debug/dist
 	cp -r Build/Products/Debug/Syncthing.app Build/Products/Debug/dist
-debug-dmg:
-	xcodebuild -workspace "syncthing.xcworkspace" -derivedDataPath $(PWD) -configuration Debug -scheme syncthing-dmg
 release:
 	xcodebuild -workspace "syncthing.xcworkspace" -derivedDataPath $(PWD) -configuration Release -scheme syncthing -destination "generic/platform=macOS"
 release-dmg:
@@ -16,4 +14,6 @@ release-dmg:
 update-release:
 	$(MAKE) -C cmd/update-release run
 clean:
-	rm -Rf Build Index Logs ModuleCache.noindex info.plist
+	rm -Rf Build Index.noindex Logs ModuleCache.noindex CompilationCache.noindex SDKExplicitPrecompiledModules SDKStatCaches.noindex SourcePackages TestResults info.plist
+
+.PHONY: all debug test debug-dist release release-dmg update-release clean
