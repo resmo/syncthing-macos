@@ -1,0 +1,68 @@
+name: Check for a new Sparkle release
+
+# Dependabot cannot update Swift packages declared in an Xcode project, so
+# this job watches Sparkle instead. When a newer stable release exists than
+# the one pinned in Package.resolved, it opens an issue. An issue rather
+# than a pull request: Sparkle is the update and signature-checking path, so
+# a human should read the release notes before bumping it.
+
+on:
+  schedule:
+    # Daily at 06:30 UTC. Scheduled workflows only run from the default branch.
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Compare pinned and latest Sparkle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open an issue if Sparkle is outdated
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          pinned="$(jq -r '.pins[] | select(.identity == "sparkle") | .state.version' \
+            syncthing.xcworkspace/xcshareddata/swiftpm/Package.resolved)"
+          # "latest" is the newest stable release; pre-releases are skipped.
+          latest="$(gh api repos/sparkle-project/Sparkle/releases/latest --jq .tag_name)"
+          echo "Pinned Sparkle: $pinned, latest release: $latest"
+
+          if [ -z "$pinned" ] || [ -z "$latest" ]; then
+            echo "::error::Could not determine the pinned or latest Sparkle version"
+            exit 1
+          fi
+          # Nothing to do unless latest sorts after pinned.
+          if [ "$(printf '%s\n%s\n' "$pinned" "$latest" | sort -V | tail -1)" = "$pinned" ]; then
+            echo "Sparkle is up to date."
+            exit 0
+          fi
+
+          title="Update Sparkle to $latest"
+          if [ -n "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+            echo "An open issue \"$title\" already exists."
+            exit 0
+          fi
+
+          gh issue create --title "$title" --body "$(cat <<BODY
+          Sparkle **$latest** is available; this app pins **$pinned**.
+
+          Release notes: https://github.com/sparkle-project/Sparkle/releases/tag/$latest
+          All changes: https://github.com/sparkle-project/Sparkle/compare/$pinned...$latest
+
+          To update:
+          - [ ] Read the release notes, especially security fixes, new Info.plist keys and changed minimum macOS
+          - [ ] Raise \`minimumVersion\` in \`syncthing.xcodeproj/project.pbxproj\` and the pin in \`syncthing.xcworkspace/xcshareddata/swiftpm/Package.resolved\`
+          - [ ] Check that the helper paths signed in \`syncthing/Scripts/create-dmg.sh\` still exist in \`Sparkle.framework/Versions/B\`
+          - [ ] \`make test\` and \`make release-dmg\`
+
+          _Opened automatically by \`check-sparkle-release.yml\`._
+          BODY
+          )"

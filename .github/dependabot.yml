@@ -1,0 +1,20 @@
+# Dependabot version updates. Takes effect on the default branch (v2).
+#
+# Not covered here, on purpose:
+# - Sparkle: Dependabot reads Swift packages from Package.swift only, but this
+#   app declares Sparkle in the Xcode project. check-sparkle-release.yml
+#   watches it instead.
+# - The bundled Syncthing binary: update-upstream-release.yml bumps it.
+# - The create-dmg submodule: Dependabot would follow its latest commit rather
+#   than its releases.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: gomod
+    directory: /cmd/ghreleases2appcast
+    schedule:
+      interval: weekly

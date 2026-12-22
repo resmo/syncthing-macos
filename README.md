@@ -253,6 +253,15 @@ All app code lives in `syncthing/`:
 
 Native Xcode Swift packages: [Sparkle 2](https://sparkle-project.org) for updates.
 
+Keeping dependencies current:
+
+| Dependency | Watched by |
+|------------|------------|
+| Bundled Syncthing binary | `update-upstream-release.yml` opens a bump pull request |
+| Sparkle | `check-sparkle-release.yml` opens an issue (Dependabot cannot read Swift packages declared in an Xcode project) |
+| GitHub Actions, Go modules of `cmd/ghreleases2appcast` | Dependabot (`.github/dependabot.yml`) |
+| create-dmg (git submodule) | by hand; Dependabot would follow its latest commit instead of its releases |
+
 ## Versioning scheme
 
 It uses the shipped syncthing executable version appended with a `-<bundle index>` number.
