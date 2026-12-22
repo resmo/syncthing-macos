@@ -16,3 +16,6 @@ xcuserdata/
 /SourcePackages/
 /info.plist
 /TestResults/
+
+# Output of a local `go run .` in cmd/ghreleases2appcast
+cmd/ghreleases2appcast/appcast.xml
