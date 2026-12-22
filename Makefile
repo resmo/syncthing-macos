@@ -1,6 +1,9 @@
 all: debug
 debug:
 	xcodebuild -workspace "syncthing.xcworkspace" -derivedDataPath $(PWD) -configuration Debug -scheme syncthing
+test:
+	xcodebuild -workspace "syncthing.xcworkspace" -derivedDataPath $(PWD) -scheme syncthingTests -destination "platform=macOS" test
+	cd cmd/ghreleases2appcast && go test ./...
 debug-dist:
 	mkdir -p Build/Products/Debug/dist
 	cp -r Build/Products/Debug/Syncthing.app Build/Products/Debug/dist

@@ -34,6 +34,12 @@
 		5A1F00000000000000000702 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000701 /* SyncStatus.swift */; };
 		5A1F00000000000000000802 /* DaemonEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000801 /* DaemonEnvironment.swift */; };
 		5A1F00000000000000009902 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000009901 /* Localizable.xcstrings */; };
+		5A1F0000000000000000A102 /* SyncStatusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A101 /* SyncStatusTests.swift */; };
+		5A1F0000000000000000A202 /* DaemonLaunchOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A201 /* DaemonLaunchOptionsTests.swift */; };
+		5A1F0000000000000000A302 /* SyncthingClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F0000000000000000A301 /* SyncthingClientTests.swift */; };
+		5A1F0000000000000000B102 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000701 /* SyncStatus.swift */; };
+		5A1F0000000000000000B202 /* DaemonEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000801 /* DaemonEnvironment.swift */; };
+		5A1F0000000000000000B302 /* SyncthingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1F00000000000000000601 /* SyncthingClient.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,6 +87,10 @@
 		5A1F00000000000000000701 /* SyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatus.swift; sourceTree = "<group>"; };
 		5A1F00000000000000000801 /* DaemonEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonEnvironment.swift; sourceTree = "<group>"; };
 		5A1F00000000000000009901 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		5A1F0000000000000000A101 /* SyncStatusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatusTests.swift; sourceTree = "<group>"; };
+		5A1F0000000000000000A201 /* DaemonLaunchOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaemonLaunchOptionsTests.swift; sourceTree = "<group>"; };
+		5A1F0000000000000000A301 /* SyncthingClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncthingClientTests.swift; sourceTree = "<group>"; };
+		5A1F0000000000000000C001 /* syncthingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = syncthingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -89,6 +99,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				BFE1242F2F5DAB9D003A3C1C /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A1F0000000000000000C005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -121,6 +138,7 @@
 				C4D896141D0DF90E00D42F73 /* Scripts */,
 				C4460A881D0DE58B00200C21 /* Docs */,
 				C4A415621D0D579D00DC6018 /* Sources */,
+				5A1F0000000000000000C002 /* syncthingTests */,
 				C4A415611D0D579D00DC6018 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -129,6 +147,7 @@
 			isa = PBXGroup;
 			children = (
 				C4A415601D0D579D00DC6018 /* Syncthing.app */,
+				5A1F0000000000000000C001 /* syncthingTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -162,6 +181,16 @@
 			name = Scripts;
 			sourceTree = "<group>";
 		};
+		5A1F0000000000000000C002 /* syncthingTests */ = {
+			isa = PBXGroup;
+			children = (
+				5A1F0000000000000000A101 /* SyncStatusTests.swift */,
+				5A1F0000000000000000A201 /* DaemonLaunchOptionsTests.swift */,
+				5A1F0000000000000000A301 /* SyncthingClientTests.swift */,
+			);
+			path = syncthingTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -183,6 +212,22 @@
 			productName = syncthing;
 			productReference = C4A415601D0D579D00DC6018 /* Syncthing.app */;
 			productType = "com.apple.product-type.application";
+		};
+		5A1F0000000000000000C003 /* syncthingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A1F0000000000000000C006 /* Build configuration list for PBXNativeTarget "syncthingTests" */;
+			buildPhases = (
+				5A1F0000000000000000C004 /* Sources */,
+				5A1F0000000000000000C005 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = syncthingTests;
+			productName = syncthingTests;
+			productReference = 5A1F0000000000000000C001 /* syncthingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -227,6 +272,7 @@
 			projectRoot = "";
 			targets = (
 				C4A4155F1D0D579D00DC6018 /* syncthing */,
+				5A1F0000000000000000C003 /* syncthingTests */,
 				0B9C6B051F144DF1009C68CA /* syncthing-dmg */,
 			);
 		};
@@ -288,6 +334,19 @@
 				5A1F00000000000000000702 /* SyncStatus.swift in Sources */,
 				5A1F00000000000000000802 /* DaemonEnvironment.swift in Sources */,
 				29AF1BA3210F11BF004212DE /* DaemonProcess.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A1F0000000000000000C004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A1F0000000000000000A102 /* SyncStatusTests.swift in Sources */,
+				5A1F0000000000000000A202 /* DaemonLaunchOptionsTests.swift in Sources */,
+				5A1F0000000000000000A302 /* SyncthingClientTests.swift in Sources */,
+				5A1F0000000000000000B102 /* SyncStatus.swift in Sources */,
+				5A1F0000000000000000B202 /* DaemonEnvironment.swift in Sources */,
+				5A1F0000000000000000B302 /* SyncthingClient.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -498,6 +557,31 @@
 			};
 			name = Release;
 		};
+		5A1F0000000000000000C007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.github.xor-gate.syncthing-macosx.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5A1F0000000000000000C008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.github.xor-gate.syncthing-macosx.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -524,6 +608,15 @@
 			buildConfigurations = (
 				C4A415721D0D579D00DC6018 /* Debug */,
 				C4A415731D0D579D00DC6018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5A1F0000000000000000C006 /* Build configuration list for PBXNativeTarget "syncthingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A1F0000000000000000C007 /* Debug */,
+				5A1F0000000000000000C008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

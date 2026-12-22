@@ -26,6 +26,9 @@ jobs:
       - name: Build debug target
         run: make debug
 
+      - name: Run unit tests
+        run: make test
+
       - name: Prepare debug build for artifact
         run: make debug-dist 
 
