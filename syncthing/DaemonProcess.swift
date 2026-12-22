@@ -86,7 +86,7 @@ final class DaemonProcess: @unchecked Sendable {
         process.arguments = DaemonLaunchOptions.arguments(extra: extraArguments)
         process.environment = DaemonLaunchOptions.environment(
             base: ProcessInfo.processInfo.environment,
-            useProxy: defaults.object(forKey: DefaultsKey.useProxy) as? Bool,
+            useProxy: defaults.bool(forKey: DefaultsKey.useProxy),
             proxyURL: defaults.string(forKey: DefaultsKey.proxyURL)
         )
         process.qualityOfService = DaemonPriority(storedValue: defaults.string(forKey: DefaultsKey.daemonPriority)).qualityOfService

@@ -42,6 +42,15 @@ enum DaemonLaunchOptions {
     /// Hosts the daemon must always reach directly: the app talks to it there.
     static let proxyBypassHosts = ["127.0.0.1", "localhost"]
 
+    /// Proxy variables Syncthing honours: `ALL_PROXY` for its own
+    /// connections, `HTTP(S)_PROXY` and `NO_PROXY` for HTTP requests. All are
+    /// cleared when the proxy setting is off, so a proxy inherited from the
+    /// app's environment never applies behind the user's back.
+    static let proxyVariables = [
+        "all_proxy", "ALL_PROXY", "http_proxy", "HTTP_PROXY",
+        "https_proxy", "HTTPS_PROXY", "no_proxy", "NO_PROXY",
+    ]
+
     /// The daemon's command line: the options this app relies on, followed by
     /// the user's extra arguments (separated by whitespace).
     static func arguments(extra: String?) -> [String] {
@@ -55,29 +64,28 @@ enum DaemonLaunchOptions {
     ///
     /// - Parameters:
     ///   - base: The app's own environment.
-    ///   - useProxy: The proxy setting, or `nil` if the user never touched
-    ///     it. Then any proxy variables from `base` are passed on unchanged.
+    ///   - useProxy: The "Use proxy for Syncthing" setting. A setting that
+    ///     was never saved counts as off, as the unchecked box shows it.
     ///   - proxyURL: Proxy for outgoing connections.
-    static func environment(base: [String: String], useProxy: Bool?, proxyURL: String?) -> [String: String] {
+    static func environment(base: [String: String], useProxy: Bool, proxyURL: String?) -> [String: String] {
         var environment = base
         // Updates come through this app (Sparkle), never through the daemon itself.
         environment["STNOUPGRADE"] = "true"
 
-        guard let useProxy else { return environment }
-
         let proxy = (proxyURL ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        if useProxy && !proxy.isEmpty {
-            // Go reads both spellings; set both so neither inherited one wins.
-            for name in ["all_proxy", "ALL_PROXY"] {
-                environment[name] = proxy
-            }
-            for name in ["no_proxy", "NO_PROXY"] {
-                environment[name] = addingBypassHosts(to: environment[name])
-            }
-        } else {
-            for name in ["all_proxy", "ALL_PROXY", "no_proxy", "NO_PROXY"] {
+        guard useProxy, !proxy.isEmpty else {
+            for name in proxyVariables {
                 environment.removeValue(forKey: name)
             }
+            return environment
+        }
+
+        // Go reads both spellings; set both so neither inherited one wins.
+        for name in ["all_proxy", "ALL_PROXY"] {
+            environment[name] = proxy
+        }
+        for name in ["no_proxy", "NO_PROXY"] {
+            environment[name] = addingBypassHosts(to: environment[name])
         }
         return environment
     }

@@ -8,10 +8,13 @@ struct DaemonLaunchOptionsTests {
         #expect(DaemonLaunchOptions.arguments(extra: nil) == ["--no-browser", "--no-restart", "--logfile=default"])
     }
 
-    @Test func untouchedProxySettingKeepsInheritedProxy() {
-        let base = ["all_proxy": "socks5://inherited", "PATH": "/usr/bin"]
-        let environment = DaemonLaunchOptions.environment(base: base, useProxy: nil, proxyURL: "socks5://ignored")
-        #expect(environment["all_proxy"] == "socks5://inherited")
+    @Test func proxyOffClearsInheritedProxyButKeepsTheRest() {
+        var base = Dictionary(uniqueKeysWithValues: DaemonLaunchOptions.proxyVariables.map { ($0, "inherited") })
+        base["PATH"] = "/usr/bin"
+        let environment = DaemonLaunchOptions.environment(base: base, useProxy: false, proxyURL: "socks5://ignored")
+        for name in DaemonLaunchOptions.proxyVariables {
+            #expect(environment[name] == nil, "\(name) should be removed")
+        }
         #expect(environment["PATH"] == "/usr/bin")
         #expect(environment["STNOUPGRADE"] == "true")
     }
@@ -33,7 +36,7 @@ struct DaemonLaunchOptionsTests {
 
     @Test(arguments: [(true, ""), (false, "socks5://127.0.0.1:7890")])
     func disabledOrEmptyProxyRemovesProxyVariables(useProxy: Bool, proxyURL: String) {
-        let base = ["all_proxy": "a", "ALL_PROXY": "a", "no_proxy": "n", "NO_PROXY": "n"]
+        let base = ["all_proxy": "a", "https_proxy": "h", "no_proxy": "n", "NO_PROXY": "n"]
         let environment = DaemonLaunchOptions.environment(base: base, useProxy: useProxy, proxyURL: proxyURL)
         for name in base.keys {
             #expect(environment[name] == nil, "\(name) should be removed")
