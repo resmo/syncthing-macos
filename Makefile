@@ -14,6 +14,6 @@ release-dmg:
 update-release:
 	$(MAKE) -C cmd/update-release run
 clean:
-	rm -Rf Build Index.noindex Logs ModuleCache.noindex CompilationCache.noindex SDKExplicitPrecompiledModules SDKStatCaches.noindex SourcePackages TestResults info.plist
+	rm -Rf Build Logs SDKExplicitPrecompiledModules SourcePackages TestResults *.noindex info.plist
 
 .PHONY: all debug test debug-dist release release-dmg update-release clean
