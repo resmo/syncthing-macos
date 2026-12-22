@@ -4,7 +4,11 @@ on:
   pull_request:
     branches:
       - v2
+  # Only v2 is built for release; pushes to other branches would start runs
+  # in which every job is skipped.
   push:
+    branches:
+      - v2
 
 # A note on actions and third party code... The actions under actions/ (like
 # `uses: actions/checkout`) are maintained by GitHub, and we need to trust
@@ -16,7 +20,8 @@ on:
 jobs:
   build-debug:
     name: Build debug
-    if: github.event_name == 'pull_request' && github.ref != 'refs/heads/v2' # Debug not necessary on release branch (develop is intermediate branch)
+    # Pull requests only; pushes to v2 build the signed release instead.
+    if: github.event_name == 'pull_request'
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
