@@ -4,3 +4,14 @@ cmd/update-release/venv*
 
 # dont track any userdata folders
 xcuserdata/
+
+# xcodebuild -derivedDataPath $(PWD) output (see Makefile)
+/Build/
+/Index.noindex/
+/Logs/
+/ModuleCache.noindex/
+/CompilationCache.noindex/
+/SDKExplicitPrecompiledModules/
+/SDKStatCaches.noindex/
+/SourcePackages/
+/info.plist
