@@ -27,11 +27,11 @@ Features include:
 # Installation
 
 **NOTICE**: This is the official Syncthing macOS application bundle. Please make sure you have no other [syncthing instances](https://docs.syncthing.net/users/autostart.html#macos)
-            or [wrappers running](https://docs.syncthing.net/users/contrib.html#mac-os) or else this application will not work!
+            or [wrappers running](https://docs.syncthing.net/users/contrib.html#macos-ios) or else this application will not work!
 
 Currently, macOS 13 or higher is necessary to run the latest version. For older version support, see the [FAQ](#faq-frequently-asked-questions). **syncthing-macos** is packaged as a disk image as an application bundled with the [syncthing](https://github.com/syncthing/syncthing/releases) binary.
 
-To install [just download the DMG](https://github.com/syncthing/syncthing-macos/releases/latest), mount it and drag and drop the application to install. The only necessary configuration is to set the API key and URL when provisioning a remote syncthing instance, the local instance is auto-configured. The `syncthing-macos` application bundle disables the auto-updater of `syncthing` as it has its own update mechanism using [Sparkle](https://sparkle-project.org/).
+To install [just download the DMG](https://github.com/syncthing/syncthing-macos/releases/latest), mount it and drag and drop the application to install. No configuration is needed: the app reads the address and API key of its bundled Syncthing instance automatically. The `syncthing-macos` application bundle disables the auto-updater of `syncthing` as it has its own update mechanism using [Sparkle](https://sparkle-project.org/).
 
 The latest version is available at [GitHub Releases](https://github.com/syncthing/syncthing-macos/releases/latest), or it can also be installed using [homebrew](https://github.com/Homebrew/homebrew-cask) [`brew install --cask syncthing-app`](https://formulae.brew.sh/cask/syncthing-app)
 
@@ -48,7 +48,7 @@ The goal of this project is to keep the native macOS Syncthing tray lean but usa
 
 # Known bugs
 
-See the [issue tracker (bug tag filtered)]([https://github.com/syncthing/syncthing-macos/issues](https://github.com/syncthing/syncthing-macos/issues?q=is%3Aissue+is%3Aopen+label%3Abug)) for the current status.
+See the [issue tracker (bug tag filtered)](https://github.com/syncthing/syncthing-macos/issues?q=is%3Aissue+is%3Aopen+label%3Abug) for the current status.
 
 # Contributions
 
@@ -127,7 +127,7 @@ See also [#185](https://github.com/syncthing/syncthing-macos/issues/185) and the
 
 ## Uninstallation
 
-On Mac OS X you drop the application from the Application folder to your Trash.
+On macOS you drop the application from the Application folder to your Trash.
 But there are some user specific files are kept elsewhere, which are located under
 `$HOME/Library/Application Support/Syncthing`. The files in this folder are the configuration,
 encryption/profile files and the database cache. For more information see
@@ -160,7 +160,7 @@ git submodule update --init
 
 # Using XCode
 
-The new `syncthing.xcworkspace` must be used when coding in XCode.
+Open `syncthing.xcworkspace` (not the `.xcodeproj`) when coding in Xcode.
 
 # Compiling from Terminal
 
@@ -197,18 +197,21 @@ SYNCTHING_APP_CODE_SIGN_IDENTITY="Mac Developer: foo@bar.com (XB59MXU8EC)" make 
 
 ## Settings
 
-The Syncthing settings use the NSDefaults facility. From the commandline all settings can be shown with:
+The settings are stored in `UserDefaults`; `syncthing/DefaultsKey.swift` lists and explains every key.
+The `SU*` keys belong to the Sparkle updater. From the commandline all settings can be shown with:
 
 ```
-jerry@Jerrys-iMac ~ % defaults read com.github.xor-gate.syncthing-macosx
+% defaults read com.github.xor-gate.syncthing-macosx
 {
     ApiKey = rR7YrEDLKhNETJZKgySmnYPZvebY9qgk;
-    Executable = "/Applications/Syncthing.app/Contents/Resources/syncthing/syncthing";
+    DaemonQualityOfService = background;
+    ProxyURL = "";
     SUEnableAutomaticChecks = 1;
     SUHasLaunchedBefore = 1;
-    SULastCheckTime = "2021-01-08 12:05:53 +0000";
-    SUSendProfileInfo = 0;
+    SULastCheckTime = "2026-12-22 12:05:53 +0000";
+    ShowInMenuBar = 1;
     URI = "http://127.0.0.1:8384";
+    UseProxy = 0;
 }
 ```
 
@@ -272,7 +275,7 @@ of the Syncthing Service (daemon).
 
 ## Apple Application Notarize
 
-After the dmg is created it must be send to Apple to be notarized. It can be checked with `spctl`
+The CI notarizes and staples the DMG (job `notarize` in `build-syncthing-macos.yml`). It can be checked with `spctl`
 if the app is correctly verified by Apple for distribution:
 
 ```
@@ -295,19 +298,26 @@ See also the Apple Developer documentation at <https://developer.apple.com/docum
 
 ## Release management
 
-Run `make update-release` from the toplevel Makefile to bundle latest Syncthing from GitHub.
+Releases are made from the `v2` branch and are mostly automated by GitHub Actions:
 
-To update the bundled syncthing the `make update-release` must be run from the main folder which does
-basicly these steps automatically:
-* Update `syncthing/Scripts/syncthing-resource.sh`, `SYNCTHING_VERSION`
-* Update `syncthing/Info.plist`
-  * `CFBundleShortVersionString`: User readable string (e.g `1.27.10-1`)
-  * `CFBundleVersion`: Incrementing version counter (e.g `102701001` for `1.27.10-1`)
+1. [`update-upstream-release.yml`](.github/workflows/update-upstream-release.yml) checks daily for a new
+   stable upstream Syncthing release. If there is one, it runs `cmd/update-release/update-release.py` and
+   opens a "Bump bundled Syncthing" pull request against `v2`. The script updates
+   * `SYNCTHING_VERSION` in `syncthing/Scripts/syncthing-resource.sh`
+   * `syncthing/Info.plist` (generated from `syncthing/Info.plist.tmpl`):
+     * `CFBundleShortVersionString`: user readable version (e.g. `2.2.0-1`)
+     * `CFBundleVersion`: incrementing version counter (e.g. `200200001` for `2.2.0-1`)
+2. Merging to `v2` runs [`build-syncthing-macos.yml`](.github/workflows/build-syncthing-macos.yml): it builds
+   and signs the DMG, notarizes it, and creates the GitHub release `v<version>` with the upstream release
+   notes, unless a release with that tag already exists.
+3. A new release triggers [`generate-appcast.yml`](.github/workflows/generate-appcast.yml), which turns the
+   GitHub releases into the Sparkle `appcast.xml` with [cmd/ghreleases2appcast](cmd/ghreleases2appcast),
+   signs the updates and uploads it, so users get the update.
 
-* When the git branch develop or release pushed to github the Github actions CI server automatically builds debug and release
-* Manually download the release `.dmg` from [github.com actions](https://github.com/syncthing/syncthing-macos/actions/workflows/build-syncthing-macos.yml) which is correctly signed and notarized
-* Manually [create a new Github release](https://github.com/syncthing/syncthing-macos/releases/new) with tag `v<major>.<minor>.<patch>-<bundle index>`
-* Run deployment of Sparkle updater [appcast.xml](https://github.com/syncthing/syncthing-macos/actions/workflows/generate-appcast.yml). Which turns [GitHub Releases JSON into a Sparkle appcast.xml file](https://github.com/syncthing/syncthing-macos/tree/develop/cmd/ghreleases2appcast). (See also [Sparkle documentation](https://sparkle-project.org/documentation/)) to push to users.
+The same bump can be made locally with `make update-release`. A release that changes only the app
+(same Syncthing version) needs the `-<bundle index>` raised by hand in `syncthing/Info.plist`, in both
+`CFBundleShortVersionString` and `CFBundleVersion` (e.g. `2.2.0-2` / `200200002`); otherwise step 2 finds
+the release already published and ships nothing.
 
 ### Sparkle update signing key
 
@@ -342,7 +352,8 @@ automatically after a build.
 
 ### 3. Update Info.plist
 
-Add language code to `CFBundleLocalizations`:
+Add the language code to `CFBundleLocalizations` in both `syncthing/Info.plist` and
+`syncthing/Info.plist.tmpl` (the release script regenerates `Info.plist` from the template):
 ```xml
 <string>es</string>  <!-- New language -->
 ```
