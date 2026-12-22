@@ -21,7 +21,7 @@ jobs:
     name: Compare pinned and latest Sparkle
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Open an issue if Sparkle is outdated
         env:
