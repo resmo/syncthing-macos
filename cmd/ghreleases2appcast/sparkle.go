@@ -45,11 +45,16 @@ type SparkleCdataString struct {
 type SparkleItems []SparkleItem
 
 type SparkleEnclosure struct {
-	XMLName xml.Name `xml:enclosure`
+	XMLName xml.Name `xml:"enclosure"`
 	SparkleShortVersionString string `xml:"sparkle:shortVersionString,attr"`
 	SparkleVersion string `xml:"sparkle:version,attr"`
 	Type string `xml:"type,attr"`
 	URL string `xml:"url,attr"`
+	// Length is the size of the update archive in bytes.
+	Length string `xml:"length,attr,omitempty"`
+	// SparkleEdSignature is the base64 EdDSA (ed25519) signature of the
+	// update archive. Sparkle 2 refuses updates without a valid one.
+	SparkleEdSignature string `xml:"sparkle:edSignature,attr,omitempty"`
 }
 
 func (s *Sparkle) String() string {
