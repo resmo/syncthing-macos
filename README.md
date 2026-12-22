@@ -208,7 +208,6 @@ jerry@Jerrys-iMac ~ % defaults read com.github.xor-gate.syncthing-macosx
     SUHasLaunchedBefore = 1;
     SULastCheckTime = "2021-01-08 12:05:53 +0000";
     SUSendProfileInfo = 0;
-    StartAtLogin = 1;
     URI = "http://127.0.0.1:8384";
 }
 ```
